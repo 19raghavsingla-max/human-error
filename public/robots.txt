@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-# Set SITE_URL at deployment build time to emit Sitemap URL
+Sitemap: https://human-error.19raghavsingla.workers.dev/sitemap.xml

@@ -155,8 +155,13 @@ ${robotsHeader}
 `;
 fs.writeFileSync(path.join(publicDir, '_headers'), headersFile, 'utf-8');
 
-// Ensure public/_redirects exists for Pages compatibility (while Workers handles SPA fallback)
-fs.writeFileSync(path.join(publicDir, '_redirects'), '/* /index.html 200\n', 'utf-8');
+// SPA routing fallback is handled natively by Cloudflare Workers Static Assets
+// via assets.not_found_handling = "single-page-application" in wrangler.jsonc.
+// Remove any legacy _redirects file that causes Cloudflare Workers error 100324.
+const legacyRedirects = path.join(publicDir, '_redirects');
+if (fs.existsSync(legacyRedirects)) {
+  fs.unlinkSync(legacyRedirects);
+}
 
 // Sync static robots meta inside index.html
 const indexPath = path.join(rootDir, 'index.html');
