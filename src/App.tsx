@@ -1,7 +1,9 @@
-import { BrowserRouter, Route, Routes } from 'react-router';
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router';
+import { AnimatePresence, MotionConfig } from 'motion/react';
 import { ReaderProvider } from './context/ReaderContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Layout } from './components/Layout';
+import { PageTransition } from './components/PageTransition';
 import { HomePage } from './pages/HomePage';
 import { AboutBookPage } from './pages/AboutBookPage';
 import { ReadPage } from './pages/ReadPage';
@@ -13,27 +15,39 @@ import { SupportPage } from './pages/SupportPage';
 import { ContactPage } from './pages/ContactPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
+function AnimatedRoutes() {
+  const location = useLocation();
+
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<PageTransition><HomePage /></PageTransition>} />
+        <Route path="/about" element={<PageTransition><AboutBookPage /></PageTransition>} />
+        <Route path="/read" element={<PageTransition><ReadPage /></PageTransition>} />
+        <Route path="/read/:chapterNumber" element={<PageTransition><ChapterPage /></PageTransition>} />
+        <Route path="/part/:partNumber" element={<PageTransition><PartPage /></PageTransition>} />
+        <Route path="/author" element={<PageTransition><AuthorPage /></PageTransition>} />
+        <Route path="/references" element={<PageTransition><ReferencesPage /></PageTransition>} />
+        <Route path="/support" element={<PageTransition><SupportPage /></PageTransition>} />
+        <Route path="/contact" element={<PageTransition><ContactPage /></PageTransition>} />
+        <Route path="*" element={<PageTransition><NotFoundPage /></PageTransition>} />
+      </Routes>
+    </AnimatePresence>
+  );
+}
+
 export function App() {
   return (
-    <ReaderProvider>
-      <BrowserRouter>
-        <ErrorBoundary>
-          <Layout>
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/about" element={<AboutBookPage />} />
-              <Route path="/read" element={<ReadPage />} />
-              <Route path="/read/:chapterNumber" element={<ChapterPage />} />
-              <Route path="/part/:partNumber" element={<PartPage />} />
-              <Route path="/author" element={<AuthorPage />} />
-              <Route path="/references" element={<ReferencesPage />} />
-              <Route path="/support" element={<SupportPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
-          </Layout>
-        </ErrorBoundary>
-      </BrowserRouter>
-    </ReaderProvider>
+    <MotionConfig reducedMotion="user">
+      <ReaderProvider>
+        <BrowserRouter>
+          <ErrorBoundary>
+            <Layout>
+              <AnimatedRoutes />
+            </Layout>
+          </ErrorBoundary>
+        </BrowserRouter>
+      </ReaderProvider>
+    </MotionConfig>
   );
 }

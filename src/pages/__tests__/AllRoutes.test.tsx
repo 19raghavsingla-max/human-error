@@ -36,7 +36,7 @@ describe('Core publication routes and layout', () => {
   it('renders HomePage with approved cover, epigraph, six parts, and footer', () => {
     renderRoute('/');
     expect(screen.getByRole('heading', { level: 1, name: /HUMAN ERROR/i })).toBeInTheDocument();
-    expect(screen.getByAltText(/Front cover artwork for HUMAN ERROR/i)).toBeInTheDocument();
+    expect(screen.getAllByAltText(/front cover artwork for HUMAN ERROR/i).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByText('The Stories We Live Inside')).toBeInTheDocument();
     expect(screen.getByText('What Remains')).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();

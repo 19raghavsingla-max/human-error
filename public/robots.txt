@@ -1,4 +1,7 @@
-# HUMAN ERROR — PRIVATE_PREVIEW
-# Search engine indexing is disabled until author approves FULL_PUBLICATION.
+# HUMAN ERROR — PUBLIC_EXCERPTS
+# Public pages and approved excerpts (Ch. 1–3) are crawlable.
+# Unpublished chapters (Ch. 4–115) are excluded from the bundle and marked non-indexable.
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /internal/
+# Set SITE_URL at deployment to emit Sitemap URL

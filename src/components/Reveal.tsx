@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { motion } from 'motion/react';
+import type { ReactNode } from 'react';
+import { EASE_EDITORIAL } from '../lib/motion';
 
 interface RevealProps {
   children: ReactNode;
@@ -6,48 +8,24 @@ interface RevealProps {
   delayMs?: number;
 }
 
+/**
+ * Scroll-triggered editorial reveal using unified Motion engine.
+ * Uses viewport.amount="some" so tall/mobile sections never get stuck invisible.
+ */
 export function Reveal({ children, className = '', delayMs = 0 }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
-      setVisible(true);
-      return;
-    }
-
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      setVisible(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.disconnect();
-            break;
-          }
-        }
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' },
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <div
-      ref={ref}
-      className={`reveal-section ${visible ? 'is-visible' : ''} ${className}`}
-      style={delayMs ? { transitionDelay: `${delayMs}ms` } : undefined}
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{
+        duration: 0.58,
+        delay: delayMs / 1000,
+        ease: EASE_EDITORIAL,
+      }}
+      className={`reveal-section ${className}`}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }

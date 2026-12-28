@@ -52,6 +52,7 @@ export function AboutBookPage() {
 
       {/* Complete A Note Before Reading */}
       <section aria-labelledby="preface-heading" className="py-16 md:py-22 border-b border-[var(--border-subtle)]">
+        <Reveal>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4 space-y-2">
             <h2 id="preface-heading" className="font-display text-3xl sm:text-4xl font-normal text-[var(--text-heading)]">
@@ -72,6 +73,7 @@ export function AboutBookPage() {
             ))}
           </div>
         </div>
+        </Reveal>
       </section>
 
       {/* Six-Part Progression */}

@@ -81,7 +81,7 @@ export function ReadPage() {
           </div>
         </div>
 
-        {IS_PRIVATE_PREVIEW && (
+        {IS_PRIVATE_PREVIEW ? (
           <div
             role="note"
             className="mt-4 flex items-start gap-3 rounded-[var(--radius-sm)] border border-[var(--accent-brass)]/35 bg-[var(--bg-surface)] px-4 py-3.5 max-w-[68ch]"
@@ -96,7 +96,21 @@ export function ReadPage() {
               publication is approved by the author.
             </p>
           </div>
-        )}
+        ) : PUBLICATION_MODE === 'PUBLIC_EXCERPTS' ? (
+          <div
+            role="note"
+            className="mt-4 flex items-start gap-3 rounded-[var(--radius-sm)] border border-[var(--accent-teal)]/40 bg-[var(--bg-surface)] px-4 py-3.5 max-w-[68ch]"
+          >
+            <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-teal-text)]" aria-hidden="true" />
+            <p className="font-ui text-xs leading-relaxed text-[var(--text-secondary)]">
+              <strong className="font-medium text-[var(--text-heading)]">
+                Public Excerpts Edition.
+              </strong>{' '}
+              Chapters 1–3 are open to read in full right now. Chapters 4–115 remain withheld from
+              the public bundle pending explicit author approval.
+            </p>
+          </div>
+        ) : null}
       </header>
 
       {/* Resume & Bookmarks Strip */}

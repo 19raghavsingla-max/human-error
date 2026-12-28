@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitForElementToBeRemoved } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import { ReaderProvider } from '../../context/ReaderContext';
@@ -36,10 +36,10 @@ describe('ReadPage and ChapterPage', () => {
 
   it('toggles bookmark, switches theme/size/width, and opens TOC drawer in ChapterPage', async () => {
     const user = userEvent.setup();
-    renderWithRoutes('/read/1');
+    renderWithRoutes('/read/4');
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'The Same Event, Two Different Worlds',
+      'When the Truth Becomes Difficult to Accept',
     );
     expect(screen.getByText(/withheld from the public bundle/i)).toBeInTheDocument();
 
@@ -60,6 +60,8 @@ describe('ReadPage and ChapterPage', () => {
     await user.click(screen.getByRole('button', { name: /contents/i }));
     expect(screen.getByRole('dialog', { name: 'Table of contents' })).toBeInTheDocument();
     await user.keyboard('{Escape}');
-    expect(screen.queryByRole('dialog', { name: 'Table of contents' })).not.toBeInTheDocument();
+    await waitForElementToBeRemoved(() =>
+      screen.queryByRole('dialog', { name: 'Table of contents' }),
+    );
   });
 });

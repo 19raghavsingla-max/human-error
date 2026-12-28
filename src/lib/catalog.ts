@@ -106,7 +106,20 @@ function ensureBookJsonLd(): void {
   document.head.appendChild(script);
 }
 
-export function setDocumentTitle(title: string, description?: string): void {
+export function setRobotsDirective(indexable: boolean): void {
+  if (typeof document === 'undefined') return;
+  upsertMeta(
+    'name',
+    'robots',
+    indexable ? 'index, follow' : 'noindex, nofollow, noarchive, nosnippet',
+  );
+}
+
+export function setDocumentTitle(
+  title: string,
+  description?: string,
+  options?: { robotsIndexable?: boolean },
+): void {
   if (typeof document === 'undefined') return;
   document.title = title;
   upsertMeta('property', 'og:title', title);
@@ -115,6 +128,11 @@ export function setDocumentTitle(title: string, description?: string): void {
     upsertMeta('name', 'description', description);
     upsertMeta('property', 'og:description', description);
     upsertMeta('name', 'twitter:description', description);
+  }
+  if (typeof options?.robotsIndexable === 'boolean') {
+    setRobotsDirective(options.robotsIndexable && IS_SEARCH_INDEXABLE);
+  } else {
+    setRobotsDirective(IS_SEARCH_INDEXABLE);
   }
   if (SITE_URL && typeof window !== 'undefined') {
     const canonicalUrl = `${SITE_URL}${window.location.pathname}`;

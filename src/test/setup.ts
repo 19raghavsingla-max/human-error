@@ -41,4 +41,8 @@ if (typeof window !== 'undefined') {
     writable: true,
     value: vi.fn(),
   });
+  Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+    writable: true,
+    value: () => null,
+  });
 }

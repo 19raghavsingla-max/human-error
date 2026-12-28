@@ -11,6 +11,7 @@ import {
   setDocumentTitle,
 } from '../lib/catalog';
 import { AstrolabeMotif } from '../components/AstrolabeMotif';
+import { Reveal } from '../components/Reveal';
 import { NotFoundPage } from './NotFoundPage';
 
 export function PartPage() {
@@ -77,6 +78,7 @@ export function PartPage() {
         </header>
 
         <section aria-label={`Chapters in Part ${formatRomanPart(part.number)}`} className="py-12">
+          <Reveal>
           <ol className="divide-y divide-[var(--border-subtle)]/75">
             {chapters.map((chapter) => {
               const available = isChapterAvailable(chapter.number);
@@ -102,6 +104,7 @@ export function PartPage() {
               );
             })}
           </ol>
+          </Reveal>
         </section>
 
         <nav

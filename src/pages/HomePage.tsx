@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router';
+import { motion } from 'motion/react';
 import { ArrowRight, BookOpen } from 'lucide-react';
 import coverFront from '../assets/cover-front.webp';
 import coverFrontSm from '../assets/cover-front-sm.webp';
@@ -8,76 +9,113 @@ import {
   IS_PRIVATE_PREVIEW,
   PUBLICATION_MODE,
   formatRomanPart,
+  getChapterContent,
+  getChapterMeta,
   getPartAccentVar,
   isChapterAvailable,
   setDocumentTitle,
 } from '../lib/catalog';
 import { useReader } from '../context/ReaderContext';
-import { AstrolabeMotif } from '../components/AstrolabeMotif';
+import { HeroVisual } from '../components/HeroVisual';
 import { Reveal } from '../components/Reveal';
 import { NewsletterForm } from '../components/NewsletterForm';
+import { heroLineVariants, staggerContainer } from '../lib/motion';
+
+const EXCERPT_SELECTIONS = [
+  { chapter: 1, paragraphCount: 3 },
+  { chapter: 2, paragraphCount: 2 },
+  { chapter: 3, paragraphCount: 2 },
+] as const;
 
 export function HomePage() {
   const { progress } = useReader();
   const hasSavedProgress = progress.updatedAt !== '' && progress.lastChapter >= 1;
-  const excerptAvailable = isChapterAvailable(1);
+  const firstExcerptOpen = isChapterAvailable(1);
+
+  const selectedPassages = EXCERPT_SELECTIONS.map(({ chapter, paragraphCount }) => {
+    const meta = getChapterMeta(chapter);
+    const body = getChapterContent(chapter);
+    if (!meta || !body) return null;
+    return {
+      meta,
+      lines: body.paragraphs.slice(0, paragraphCount).map((p) => p.replace(/\[\^\d+\]|\*/g, '')),
+    };
+  }).filter((item): item is NonNullable<typeof item> => item !== null);
 
   useEffect(() => {
     setDocumentTitle(
       'HUMAN ERROR — Philosophical Nonfiction by Raghav Singla',
-      'An independent literary publication examining perception, memory, identity, relationships, ambition, power, responsibility, time, and meaning across six parts and 115 chapters.',
+      'A philosophical exploration of the realities we construct and the truths we avoid. Six parts and 115 chapters by Raghav Singla.',
     );
   }, []);
 
   return (
     <div className="relative overflow-x-clip">
-      {/* Opening Hero */}
+      {/* 1. Cinematic 3D Opening Hero — The Fractured Reality */}
       <section
         aria-labelledby="hero-title"
         className="relative border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
       >
-        <AstrolabeMotif className="pointer-events-none absolute -top-24 -right-40 h-[560px] w-[560px] opacity-40 hidden lg:block" />
+        <div className="relative mx-auto grid max-w-[var(--container-max)] grid-cols-1 items-center gap-10 px-5 py-12 sm:px-8 md:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
+          {/* Editorial typography column */}
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate="visible"
+            className="lg:col-span-6 space-y-6"
+          >
+            <motion.p
+              variants={heroLineVariants}
+              className="font-ui text-xs tracking-[0.22em] uppercase text-[var(--accent-brass)]"
+            >
+              {BOOK_CATALOG.subtitle} · {BOOK_CATALOG.totalParts} Parts ·{' '}
+              {BOOK_CATALOG.totalChapters} Chapters
+            </motion.p>
 
-        <div className="relative mx-auto grid max-w-[var(--container-max)] grid-cols-1 items-center gap-12 px-5 py-14 sm:px-8 md:py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
-          {/* Editorial column */}
-          <div className="lg:col-span-7 space-y-7">
-            <div className="space-y-3">
-              <p className="font-ui text-xs tracking-[0.22em] uppercase text-[var(--accent-brass)]">
-                {BOOK_CATALOG.subtitle} · {BOOK_CATALOG.totalParts} Parts ·{' '}
-                {BOOK_CATALOG.totalChapters} Chapters
-              </p>
-              <h1
+            <div className="space-y-2">
+              <motion.h1
                 id="hero-title"
-                className="font-display text-5xl sm:text-7xl lg:text-[5.25rem] font-normal leading-[0.94] tracking-[0.06em] uppercase text-[var(--text-heading)]"
+                variants={heroLineVariants}
+                className="font-display text-6xl sm:text-7xl lg:text-[5.5rem] font-normal leading-[0.9] tracking-[0.06em] uppercase text-[var(--text-heading)]"
                 translate="no"
               >
-                {BOOK_CATALOG.title}
-              </h1>
-              <p className="font-display text-2xl sm:text-3xl tracking-[0.06em] text-[var(--text-secondary)]">
-                by {BOOK_CATALOG.author}
-              </p>
+                <span className="block">Human</span>
+                <span className="block">Error</span>
+              </motion.h1>
+              <motion.p
+                variants={heroLineVariants}
+                className="font-display text-2xl sm:text-3xl tracking-[0.04em] text-[var(--text-secondary)] pt-1"
+              >
+                Author: {BOOK_CATALOG.author}
+              </motion.p>
             </div>
 
-            <blockquote className="max-w-[52ch] border-l border-[var(--accent-crimson)] pl-5 font-reading text-lg sm:text-[1.22rem] italic leading-[1.68] text-[var(--text-primary)]">
-              “{BOOK_CATALOG.epigraph}”
-            </blockquote>
+            <motion.p
+              variants={heroLineVariants}
+              className="max-w-[48ch] border-l border-[var(--accent-crimson)] pl-5 font-reading text-lg sm:text-[1.24rem] italic leading-[1.64] text-[var(--text-primary)]"
+            >
+              A philosophical exploration of the realities we construct and the truths we avoid.
+            </motion.p>
 
-            <p className="max-w-[56ch] font-reading text-base sm:text-[1.06rem] leading-[1.76] text-[var(--text-secondary)]">
-              {BOOK_CATALOG.backCoverDescription[0]}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-7 gap-y-4 pt-2">
+            <motion.div
+              variants={heroLineVariants}
+              className="flex flex-wrap items-center gap-x-7 gap-y-4 pt-2"
+            >
               <Link
-                to={hasSavedProgress ? `/read/${progress.lastChapter}` : '/read'}
+                to={
+                  hasSavedProgress
+                    ? `/read/${progress.lastChapter}`
+                    : firstExcerptOpen
+                      ? '/read/1'
+                      : '/read'
+                }
                 className="inline-flex min-h-[50px] items-center gap-3 rounded-[var(--radius-sm)] bg-[var(--he-ivory-200)] px-7 font-ui text-xs font-medium tracking-[0.14em] uppercase text-[var(--he-obsidian-950)] hover:bg-[var(--he-ivory-100)] transition-colors press-subtle"
               >
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
                 <span>
                   {hasSavedProgress
                     ? `Resume Chapter ${progress.lastChapter}`
-                    : excerptAvailable
-                      ? 'Begin Reading'
-                      : 'Explore the Edition'}
+                    : 'Read the Book'}
                 </span>
               </Link>
 
@@ -85,87 +123,90 @@ export function HomePage() {
                 to="/about"
                 className="inline-flex min-h-[50px] items-center gap-2 font-ui text-xs tracking-[0.14em] uppercase text-[var(--text-secondary)] hover:text-[var(--text-heading)] transition-colors"
               >
-                <span>About the Book</span>
+                <span>Explore the Ideas</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
-            </div>
+            </motion.div>
 
-            {IS_PRIVATE_PREVIEW && (
-              <p className="max-w-[56ch] font-ui text-xs leading-relaxed text-[var(--accent-brass)]/90">
-                Publication mode: {PUBLICATION_MODE.replace('_', ' ')} — the complete table of
-                contents, part introductions, and references are open to review; full chapter prose
-                is excluded until author approval.
+            {IS_PRIVATE_PREVIEW ? (
+              <p className="max-w-[52ch] font-ui text-xs leading-relaxed text-[var(--accent-brass)]/90">
+                Publication mode: {PUBLICATION_MODE.replace('_', ' ')} — chapter prose is excluded
+                pending author approval.
               </p>
-            )}
-          </div>
+            ) : PUBLICATION_MODE === 'PUBLIC_EXCERPTS' ? (
+              <p className="max-w-[52ch] font-ui text-xs leading-relaxed text-[var(--accent-teal-text)]">
+                Public Excerpts Edition — Chapters 1–3 are open to read freely; Chapters 4–115
+                remain withheld pending author approval.
+              </p>
+            ) : null}
+          </motion.div>
 
-          {/* Approved Cover Artwork */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <figure className="relative w-full max-w-[340px] sm:max-w-[390px] lg:max-w-[410px]">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-6 rounded-full opacity-25 blur-3xl"
-                style={{
-                  background:
-                    'radial-gradient(circle at 28% 45%, var(--accent-crimson), transparent 62%), radial-gradient(circle at 76% 58%, var(--accent-teal), transparent 62%)',
-                }}
-              />
-              <img
-                src={coverFront}
-                srcSet={`${coverFrontSm} 480w, ${coverFront} 900w`}
-                sizes="(max-width: 640px) 340px, (max-width: 1024px) 390px, 410px"
-                width={900}
-                height={1350}
-                alt="Front cover artwork for HUMAN ERROR by Raghav Singla"
-                fetchPriority="high"
-                decoding="async"
-                className="relative z-10 w-full h-auto rounded-[var(--radius-sm)] border border-[var(--border-subtle)] shadow-[0_28px_72px_rgba(0,0,0,0.68)]"
-              />
-              <figcaption className="mt-3 text-center lg:text-right font-ui text-[11px] tracking-[0.14em] uppercase text-[var(--text-muted)]">
-                {BOOK_CATALOG.edition}
-              </figcaption>
-            </figure>
+          {/* Immersive 3D Sculpture / Approved Cover Fallback */}
+          <div className="lg:col-span-6">
+            <HeroVisual editionLabel={BOOK_CATALOG.edition} />
           </div>
         </div>
       </section>
 
-      {/* Core Inquiry */}
+      {/* 2. Philosophical Introduction & Approved Cover Artwork */}
       <section aria-labelledby="inquiry-heading" className="border-b border-[var(--border-subtle)]">
-        <div className="mx-auto max-w-[var(--container-max)] px-5 py-16 sm:px-8 md:py-24">
-          <Reveal>
-            <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-4 space-y-2">
+        <div className="mx-auto grid max-w-[var(--container-max)] grid-cols-1 items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-12">
+          <div className="lg:col-span-4 flex justify-center lg:justify-start">
+            <Reveal>
+              <figure className="relative w-full max-w-[270px] sm:max-w-[300px]">
+                <img
+                  src={coverFront}
+                  srcSet={`${coverFrontSm} 480w, ${coverFront} 900w`}
+                  sizes="(max-width: 640px) 270px, 300px"
+                  width={900}
+                  height={1350}
+                  alt="Approved front cover artwork for HUMAN ERROR by Raghav Singla"
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto rounded-[var(--radius-sm)] border border-[var(--border-subtle)] shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
+                />
+                <figcaption className="mt-3 font-ui text-[10px] tracking-[0.16em] uppercase text-[var(--text-muted)] text-center lg:text-left">
+                  {BOOK_CATALOG.edition} · {BOOK_CATALOG.totalPages} Print Pages
+                </figcaption>
+              </figure>
+            </Reveal>
+          </div>
+
+          <div className="lg:col-span-8 space-y-6">
+            <Reveal delayMs={60}>
+              <div className="space-y-4">
                 <p className="font-ui text-xs tracking-[0.2em] uppercase text-[var(--accent-teal-text)]">
-                  The Premise
+                  The Central Question
                 </p>
                 <h2
                   id="inquiry-heading"
-                  className="font-display text-3xl sm:text-4xl font-normal leading-tight text-[var(--text-heading)]"
+                  className="font-display text-3xl sm:text-5xl font-normal leading-[1.06] text-[var(--text-heading)] max-w-[22ch]"
                 >
-                  Questions to think with, not conclusions to inherit.
+                  {BOOK_CATALOG.epigraph}
                 </h2>
               </div>
-              <div className="lg:col-span-8 space-y-5 font-reading text-lg sm:text-[1.18rem] leading-[1.78] text-[var(--text-primary)] max-w-[62ch]">
+            </Reveal>
+
+            <Reveal delayMs={120}>
+              <div className="space-y-5 font-reading text-lg sm:text-[1.16rem] leading-[1.78] text-[var(--text-secondary)] max-w-[62ch]">
+                <p>{BOOK_CATALOG.backCoverDescription[0]}</p>
                 <p>{BOOK_CATALOG.backCoverDescription[1]}</p>
-                <p className="text-[var(--text-secondary)]">
-                  {BOOK_CATALOG.noteBeforeReading[1]}
-                </p>
                 <div className="pt-2">
                   <Link
                     to="/about#preface-heading"
                     className="inline-flex min-h-[44px] items-center gap-2 font-ui text-xs tracking-[0.14em] uppercase text-[var(--accent-brass)] hover:text-[var(--text-heading)] transition-colors"
                   >
-                    <span>Read the full Note Before Reading</span>
+                    <span>Read A Note Before Reading</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
               </div>
-            </div>
-          </Reveal>
+            </Reveal>
+          </div>
         </div>
       </section>
 
-      {/* Six Parts Index */}
+      {/* 3. Six-Part Structure */}
       <section
         aria-labelledby="parts-heading"
         className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/45"
@@ -197,7 +238,7 @@ export function HomePage() {
           <ol className="divide-y divide-[var(--border-subtle)]">
             {BOOK_CATALOG.parts.map((part, idx) => (
               <li key={part.number}>
-                <Reveal delayMs={Math.min(idx * 40, 200)}>
+                <Reveal delayMs={Math.min(idx * 45, 220)}>
                   <Link
                     to={`/part/${part.number}`}
                     className="group grid grid-cols-1 gap-4 py-8 transition-colors hover:bg-[var(--bg-surface-hover)]/45 md:grid-cols-12 md:items-baseline md:px-3"
@@ -240,12 +281,68 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Author & Reader Support */}
+      {/* 4. Selected Passages (verbatim from approved PUBLIC_EXCERPTS only) */}
+      {selectedPassages.length > 0 && (
+        <section
+          aria-labelledby="passages-heading"
+          className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
+        >
+          <div className="mx-auto max-w-[var(--container-max)] px-5 py-16 sm:px-8 md:py-24 space-y-12">
+            <Reveal>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-[var(--border-subtle)] pb-6">
+                <div className="space-y-2">
+                  <p className="font-ui text-xs tracking-[0.2em] uppercase text-[var(--accent-crimson-text)]">
+                    Selected Passages
+                  </p>
+                  <h2
+                    id="passages-heading"
+                    className="font-display text-3xl sm:text-5xl font-normal text-[var(--text-heading)]"
+                  >
+                    From the Opening Chapters
+                  </h2>
+                </div>
+                <p className="font-ui text-[11px] tracking-[0.14em] uppercase text-[var(--text-muted)]">
+                  Approved Public Excerpts · Ch. 1–3
+                </p>
+              </div>
+            </Reveal>
+
+            <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
+              {selectedPassages.map(({ meta, lines }, idx) => (
+                <Reveal key={meta.number} delayMs={idx * 70}>
+                  <article className="flex h-full flex-col justify-between border-l border-[var(--border-strong)] pl-6 space-y-6">
+                    <div className="space-y-4">
+                      <p className="font-ui text-[11px] tracking-[0.16em] uppercase text-[var(--accent-brass)] tabular-nums">
+                        Chapter {meta.number} · {meta.title}
+                      </p>
+                      <blockquote className="space-y-3 font-reading text-[17px] leading-[1.7] text-[var(--text-primary)]">
+                        {lines.map((line, i) => (
+                          <p key={i}>{line}</p>
+                        ))}
+                      </blockquote>
+                    </div>
+
+                    <Link
+                      to={`/read/${meta.number}`}
+                      className="inline-flex min-h-[40px] items-center gap-2 font-ui text-xs tracking-[0.14em] uppercase text-[var(--text-secondary)] hover:text-[var(--text-heading)] transition-colors"
+                    >
+                      <span>Continue Chapter {meta.number}</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 5. About the Author & Independent Publication */}
       <section aria-labelledby="author-section-heading" className="border-b border-[var(--border-subtle)]">
         <div className="mx-auto grid max-w-[var(--container-max)] grid-cols-1 gap-14 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-12">
-          <div className="lg:col-span-7 space-y-5">
+          <Reveal className="lg:col-span-7 space-y-5">
             <p className="font-ui text-xs tracking-[0.2em] uppercase text-[var(--accent-brass)]">
-              The Author
+              About the Author
             </p>
             <h2
               id="author-section-heading"
@@ -263,9 +360,9 @@ export function HomePage() {
               <span>Author page</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-5 lg:border-l lg:border-[var(--border-subtle)] lg:pl-12 space-y-5">
+          <Reveal delayMs={80} className="lg:col-span-5 lg:border-l lg:border-[var(--border-subtle)] lg:pl-12 space-y-5">
             <p className="font-ui text-xs tracking-[0.2em] uppercase text-[var(--accent-teal-text)]">
               Independent Publication
             </p>
@@ -281,32 +378,48 @@ export function HomePage() {
               to="/support"
               className="inline-flex min-h-[44px] items-center gap-2 font-ui text-xs tracking-[0.14em] uppercase text-[var(--accent-teal-text)] hover:text-[var(--text-heading)] transition-colors"
             >
-              <span>About reader support</span>
+              <span>Support the edition</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      {/* Newsletter Notice */}
-      <section aria-labelledby="newsletter-heading" className="bg-[var(--bg-surface)]/30">
-        <div className="mx-auto grid max-w-[var(--container-max)] grid-cols-1 gap-10 px-5 py-16 sm:px-8 md:py-20 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-5 space-y-3">
-            <p className="font-ui text-xs tracking-[0.2em] uppercase text-[var(--accent-brass)]">
-              Publication Notices
-            </p>
-            <h2
-              id="newsletter-heading"
-              className="font-display text-3xl font-normal text-[var(--text-heading)]"
-            >
-              Follow the release
-            </h2>
-            <p className="font-reading text-[16px] leading-[1.7] text-[var(--text-secondary)] max-w-[42ch]">
-              Receive infrequent notes when approved excerpts or the full edition open to readers.
-            </p>
-          </div>
-          <div className="lg:col-span-7">
-            <NewsletterForm />
+      {/* 6. Final Minimal Reading Invitation & Notices */}
+      <section aria-labelledby="invitation-heading" className="bg-[var(--bg-surface)]/30">
+        <div className="mx-auto max-w-[var(--container-max)] px-5 py-20 sm:px-8 md:py-28">
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-start">
+            <Reveal className="lg:col-span-6 space-y-6">
+              <p className="font-ui text-xs tracking-[0.2em] uppercase text-[var(--accent-crimson-text)]">
+                Enter the Book
+              </p>
+              <h2
+                id="invitation-heading"
+                className="font-display text-4xl sm:text-5xl font-normal leading-[1.04] text-[var(--text-heading)] max-w-[16ch]"
+              >
+                Read these pages as questions to think with.
+              </h2>
+              <div className="flex flex-wrap gap-5 pt-2">
+                <Link
+                  to={firstExcerptOpen ? '/read/1' : '/read'}
+                  className="inline-flex min-h-[50px] items-center gap-3 rounded-[var(--radius-sm)] bg-[var(--he-ivory-200)] px-7 font-ui text-xs font-medium tracking-[0.14em] uppercase text-[var(--he-obsidian-950)] hover:bg-[var(--he-ivory-100)] transition-colors press-subtle"
+                >
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
+                  <span>{firstExcerptOpen ? 'Begin Chapter 1' : 'Explore Contents'}</span>
+                </Link>
+              </div>
+            </Reveal>
+
+            <Reveal delayMs={80} className="lg:col-span-6 space-y-4">
+              <p className="font-ui text-xs tracking-[0.2em] uppercase text-[var(--accent-brass)]">
+                Publication Notices
+              </p>
+              <p className="font-reading text-[16px] leading-[1.7] text-[var(--text-secondary)] max-w-[44ch]">
+                Receive infrequent notes when additional chapters or the full edition open to
+                readers.
+              </p>
+              <NewsletterForm />
+            </Reveal>
           </div>
         </div>
       </section>

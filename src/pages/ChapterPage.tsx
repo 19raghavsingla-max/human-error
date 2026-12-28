@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,6 +14,7 @@ import {
   Type,
   X,
 } from 'lucide-react';
+import { EASE_EDITORIAL, TRANSITION_DRAWER } from '../lib/motion';
 import {
   BOOK_CATALOG,
   PUBLICATION_MODE,
@@ -83,8 +85,9 @@ export function ChapterPage() {
     setDocumentTitle(
       `Chapter ${chapter.number}: ${chapter.title} — HUMAN ERROR`,
       part ? `Part ${formatRomanPart(part.number)} — ${part.title}. ${BOOK_CATALOG.title} by ${BOOK_CATALOG.author}.` : undefined,
+      { robotsIndexable: Boolean(body) },
     );
-  }, [chapter, part]);
+  }, [chapter, part, body]);
 
   // Reset UI drawers and scroll position ratio when switching chapters
   useEffect(() => {
@@ -403,9 +406,14 @@ export function ChapterPage() {
             <span>{chapter.readingMinutes} min read</span>
           </div>
 
-          <h1 className="font-display text-4xl sm:text-5xl font-normal leading-[1.06] text-[var(--text-heading)]">
+          <motion.h1
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: EASE_EDITORIAL }}
+            className="font-display text-4xl sm:text-5xl font-normal leading-[1.06] text-[var(--text-heading)]"
+          >
             {chapter.title}
-          </h1>
+          </motion.h1>
 
           <div
             aria-hidden="true"
@@ -573,6 +581,7 @@ export function ChapterPage() {
       </article>
 
       {/* Slide-out Table of Contents Drawer */}
+      <AnimatePresence>
       {tocOpen && (
         <div
           id="chapter-toc-drawer"
@@ -581,7 +590,11 @@ export function ChapterPage() {
           aria-label="Table of contents"
           className="fixed inset-0 z-50"
         >
-          <div
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
             aria-hidden="true"
             className="absolute inset-0 bg-[var(--bg-scrim)]"
             onClick={() => {
@@ -589,7 +602,13 @@ export function ChapterPage() {
               tocTriggerRef.current?.focus();
             }}
           />
-          <div className="drawer-panel absolute inset-y-0 left-0 flex w-[min(90vw,24rem)] flex-col border-r border-[var(--border-strong)] bg-[var(--bg-surface)]">
+          <motion.div
+            initial={{ x: '-100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '-100%' }}
+            transition={TRANSITION_DRAWER}
+            className="absolute inset-y-0 left-0 flex w-[min(90vw,24rem)] flex-col border-r border-[var(--border-strong)] bg-[var(--bg-surface)]"
+          >
             <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-4">
               <div>
                 <p className="font-display text-lg tracking-[0.14em] uppercase text-[var(--text-heading)]" translate="no">
@@ -651,9 +670,10 @@ export function ChapterPage() {
                 </div>
               ))}
             </nav>
-          </div>
+          </motion.div>
         </div>
       )}
+      </AnimatePresence>
     </div>
   );
 }

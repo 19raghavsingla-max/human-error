@@ -14,11 +14,15 @@ export function SiteFooter() {
               {BOOK_CATALOG.subtitle} by {BOOK_CATALOG.author}. Six parts, {BOOK_CATALOG.totalChapters}{' '}
               chapters. {BOOK_CATALOG.edition}.
             </p>
-            {IS_PRIVATE_PREVIEW && (
+            {IS_PRIVATE_PREVIEW ? (
               <p className="font-ui text-[11px] tracking-[0.12em] uppercase text-[var(--accent-brass)] pt-1">
                 Mode: {PUBLICATION_MODE.replace('_', ' ')} — Search indexing disabled
               </p>
-            )}
+            ) : PUBLICATION_MODE === 'PUBLIC_EXCERPTS' ? (
+              <p className="font-ui text-[11px] tracking-[0.12em] uppercase text-[var(--accent-teal-text)] pt-1">
+                Public Excerpts Edition — Chapters 1–3 open; full manuscript pending approval
+              </p>
+            ) : null}
           </div>
 
           <div className="md:col-span-3 space-y-3">

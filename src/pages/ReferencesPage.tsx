@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { BOOK_CATALOG, getChapterMeta, setDocumentTitle } from '../lib/catalog';
+import { Reveal } from '../components/Reveal';
 
 export function ReferencesPage() {
   useEffect(() => {
@@ -28,14 +29,15 @@ export function ReferencesPage() {
       </header>
 
       <ol className="divide-y divide-[var(--border-subtle)]">
-        {BOOK_CATALOG.references.map((ref) => {
+        {BOOK_CATALOG.references.map((ref, idx) => {
           const chMeta = getChapterMeta(ref.chapter);
           return (
             <li
               key={ref.number}
               id={`ref-${ref.number}`}
-              className="scroll-mt-24 grid grid-cols-1 gap-4 py-9 md:grid-cols-12"
+              className="scroll-mt-24 py-9"
             >
+              <Reveal delayMs={Math.min(idx * 40, 200)} className="grid grid-cols-1 gap-4 md:grid-cols-12">
               <div className="md:col-span-2 flex items-baseline gap-3">
                 <span className="font-display text-3xl text-[var(--accent-brass)] tabular-nums">
                   {String(ref.number).padStart(2, '0')}
@@ -77,6 +79,7 @@ export function ReferencesPage() {
                   </span>
                 </Link>
               </div>
+              </Reveal>
             </li>
           );
         })}

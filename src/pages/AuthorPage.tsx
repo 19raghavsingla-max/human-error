@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { BOOK_CATALOG, setDocumentTitle } from '../lib/catalog';
 import { AstrolabeMotif } from '../components/AstrolabeMotif';
+import { Reveal } from '../components/Reveal';
 
 export function AuthorPage() {
   useEffect(() => {
@@ -35,6 +36,7 @@ export function AuthorPage() {
               {BOOK_CATALOG.aboutAuthor}
             </p>
 
+            <Reveal>
             <div className="border-t border-[var(--border-subtle)] pt-8 space-y-4">
               <h2 className="font-display text-2xl font-normal text-[var(--text-heading)]">
                 Published Work in Preparation
@@ -52,6 +54,7 @@ export function AuthorPage() {
                 Biography reproduced verbatim from page&nbsp;330 of the approved v5.0 manuscript. No external accolades, credentials, or recognition have been added.
               </p>
             </div>
+            </Reveal>
 
             <div className="flex flex-wrap gap-6 pt-2">
               <Link

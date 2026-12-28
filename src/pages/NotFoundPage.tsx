@@ -4,7 +4,7 @@ import { setDocumentTitle } from '../lib/catalog';
 
 export function NotFoundPage() {
   useEffect(() => {
-    setDocumentTitle('Page Not Found — HUMAN ERROR');
+    setDocumentTitle('Page Not Found — HUMAN ERROR', undefined, { robotsIndexable: false });
   }, []);
 
   return (
