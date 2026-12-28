@@ -312,6 +312,15 @@ export async function handleReviewSubmission(request: Request, env: Env): Promis
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (url.pathname === '/googlef9032df4d012cb3d.html') {
+      return new Response('google-site-verification: googlef9032df4d012cb3d.html', {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'public, max-age=3600',
+        },
+      });
+    }
     if (url.pathname === '/api/reviews') {
       return handleReviewSubmission(request, env);
     }
