@@ -1,0 +1,29 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+coverage/
+playwright-report/
+test-results/
+artifacts/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+.dev.vars
+
+# CRITICAL: Unpublished manuscript source & generated private bundles
+private-manuscript/
+src/generated/chapter-content.ts
+src/generated/publication-meta.ts
+*.pdf
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.local
+.vscode/settings.json
+.idea/

@@ -1,0 +1,140 @@
+/* ==========================================================================
+   HUMAN ERROR — Three-Layer Design Token Architecture
+   Layer 1: Primitives (derived from the approved cover wrap)
+   Layer 2: Semantic Tokens (Obsidian default & Archival Paper reader theme)
+   Layer 3: Component & Motion Tokens
+   ========================================================================== */
+
+:root {
+  /* ---- Layer 1: Primitive Palette ---- */
+  --he-obsidian-950: #08090b;
+  --he-obsidian-900: #0a0b0d;
+  --he-obsidian-850: #0f1115;
+  --he-obsidian-800: #14171c;
+  --he-obsidian-750: #1a1e25;
+  --he-obsidian-700: #232831;
+  --he-obsidian-600: #313845;
+
+  --he-ivory-100: #f2ece0;
+  --he-ivory-200: #eae3d5;
+  --he-ivory-300: #d5cdc0;
+  --he-ivory-400: #b2aa9c;
+  --he-ivory-500: #90897d;
+
+  --he-paper-50: #f7f3eb;
+  --he-paper-100: #f2ede2;
+  --he-paper-200: #e8e1d3;
+  --he-paper-300: #d4cab7;
+  --he-ink-900: #181715;
+  --he-ink-700: #3d3933;
+  --he-ink-500: #5c564d;
+
+  --he-crimson-400: #d96856;
+  --he-crimson-500: #c04a38;
+  --he-crimson-600: #9a3324;
+  --he-crimson-700: #78261a;
+
+  --he-brass-300: #dcc2a0;
+  --he-brass-400: #c8a882;
+  --he-brass-500: #a6855f;
+  --he-brass-700: #6f5639;
+
+  --he-teal-300: #87b3b8;
+  --he-teal-400: #639297;
+  --he-teal-500: #467378;
+  --he-teal-700: #2b5257;
+
+  /* ---- Layer 2: Semantic Tokens (Obsidian — Default Site Theme) ---- */
+  --bg-canvas: var(--he-obsidian-900);
+  --bg-surface: var(--he-obsidian-850);
+  --bg-surface-hover: var(--he-obsidian-750);
+  --bg-elevated: var(--he-obsidian-800);
+  --bg-interactive: var(--he-obsidian-750);
+  --bg-scrim: rgba(8, 9, 11, 0.82);
+
+  --border-subtle: var(--he-obsidian-700);
+  --border-strong: var(--he-obsidian-600);
+
+  --text-primary: var(--he-ivory-200);
+  --text-heading: var(--he-ivory-100);
+  --text-secondary: var(--he-ivory-400);
+  --text-muted: var(--he-ivory-500);
+
+  --accent-crimson: var(--he-crimson-500);
+  --accent-crimson-text: var(--he-crimson-400);
+  --accent-brass: var(--he-brass-400);
+  --accent-teal: var(--he-teal-400);
+  --accent-teal-text: var(--he-teal-300);
+
+  --focus-ring: var(--he-brass-300);
+
+  /* Subtle per-part atmospheric tones (restrained, never loud) */
+  --part-accent-1: var(--he-brass-400);
+  --part-accent-2: var(--he-crimson-400);
+  --part-accent-3: var(--he-teal-300);
+  --part-accent-4: var(--he-crimson-500);
+  --part-accent-5: var(--he-teal-400);
+  --part-accent-6: var(--he-ivory-200);
+
+  /* ---- Layer 3: Typography, Spacing, Layout, Motion ---- */
+  --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --reading-measure: 64ch;
+  --container-max: 74rem;
+  --header-height: 4rem;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+
+  /* Emil Kowalski custom easing curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --duration-press: 140ms;
+  --duration-ui: 200ms;
+  --duration-panel: 280ms;
+  --duration-reveal: 520ms;
+
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-drawer: 50;
+  --z-modal: 60;
+}
+
+/* ---- Reader Light Theme: Archival Cotton Paper ---- */
+[data-reader-theme='paper'] {
+  --bg-canvas: var(--he-paper-50);
+  --bg-surface: var(--he-paper-100);
+  --bg-surface-hover: #dfd7c6;
+  --bg-elevated: var(--he-paper-200);
+  --bg-interactive: #dfd7c6;
+  --bg-scrim: rgba(24, 23, 21, 0.56);
+
+  --border-subtle: var(--he-paper-300);
+  --border-strong: #b9ae9a;
+
+  --text-primary: var(--he-ink-900);
+  --text-heading: #100f0d;
+  --text-secondary: var(--he-ink-700);
+  --text-muted: var(--he-ink-500);
+
+  --accent-crimson: var(--he-crimson-600);
+  --accent-crimson-text: var(--he-crimson-600);
+  --accent-brass: var(--he-brass-700);
+  --accent-teal: var(--he-teal-700);
+  --accent-teal-text: var(--he-teal-700);
+
+  --focus-ring: var(--he-crimson-600);
+
+  --part-accent-1: var(--he-brass-700);
+  --part-accent-2: var(--he-crimson-600);
+  --part-accent-3: var(--he-teal-700);
+  --part-accent-4: var(--he-crimson-700);
+  --part-accent-5: var(--he-teal-700);
+  --part-accent-6: var(--he-ink-900);
+}

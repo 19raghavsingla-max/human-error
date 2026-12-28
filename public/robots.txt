@@ -1,0 +1,4 @@
+# HUMAN ERROR — PRIVATE_PREVIEW
+# Search engine indexing is disabled until author approves FULL_PUBLICATION.
+User-agent: *
+Disallow: /

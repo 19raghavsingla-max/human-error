@@ -1,0 +1,327 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Newsreader Variable', 'Newsreader', Georgia, serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-ink: var(--text-primary);
+  --color-heading: var(--text-heading);
+  --color-muted: var(--text-muted);
+  --color-secondary: var(--text-secondary);
+  --color-crimson: var(--accent-crimson);
+  --color-brass: var(--accent-brass);
+  --color-teal: var(--accent-teal);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html[data-reader-theme='paper'] {
+    color-scheme: light;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  /* Subtle tactile film/paper grain — pure SVG data URI, zero requests */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.028;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  #root {
+    position: relative;
+    z-index: 2;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--text-heading);
+    text-wrap: balance;
+    scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  }
+
+  ::selection {
+    background-color: rgba(192, 74, 56, 0.34);
+    color: #f6f1e7;
+  }
+
+  [data-reader-theme='paper'] ::selection {
+    background-color: rgba(154, 51, 36, 0.18);
+    color: #181715;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  button, a, [role='button'] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(200, 168, 130, 0.16);
+  }
+
+  button:not(:disabled), a[href] {
+    cursor: pointer;
+  }
+
+  select {
+    background-color: var(--bg-elevated);
+    color: var(--text-primary);
+  }
+}
+
+/* ---- Editorial Typography Utilities ---- */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-reading {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+
+.font-ui {
+  font-family: var(--font-sans);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Long-form Reading Prose ---- */
+.reading-prose {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.78;
+  max-width: var(--reading-measure);
+  font-size: var(--reader-font-size, 1.125rem);
+  overflow-wrap: break-word;
+  hyphens: none;
+}
+
+.reading-prose p {
+  margin-bottom: 1.28em;
+  text-wrap: pretty;
+}
+
+.reading-prose p:first-of-type {
+  font-size: 1.06em;
+  line-height: 1.72;
+}
+
+.reading-prose em {
+  font-style: italic;
+}
+
+.reading-prose .footnote-ref {
+  font-family: var(--font-sans);
+  font-size: 0.68em;
+  font-variant-numeric: tabular-nums;
+  vertical-align: super;
+  margin-left: 0.12em;
+  color: var(--accent-brass);
+  text-decoration: none;
+  padding: 0 0.15em;
+  border-radius: 2px;
+  transition: color var(--duration-press) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reading-prose .footnote-ref:hover {
+    color: var(--accent-crimson-text);
+    text-decoration: underline;
+  }
+}
+
+/* ---- Celestial hairline ornament inspired by the cover rings ---- */
+.astrolabe-arc {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---- Interactive press feedback (Emil Kowalski principle) ---- */
+.press-subtle {
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-ui) ease,
+    border-color var(--duration-ui) ease,
+    color var(--duration-ui) ease,
+    opacity var(--duration-ui) ease;
+}
+
+.press-subtle:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* ---- Cover Entrance & Reveal Animations (GPU compositor only) ---- */
+@keyframes coverArrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes textArrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOnly {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-cover-arrive {
+  animation: coverArrive 700ms var(--ease-out) both;
+}
+
+.animate-text-arrive {
+  animation: textArrive 560ms var(--ease-out) both;
+}
+
+.animate-delay-1 { animation-delay: 60ms; }
+.animate-delay-2 { animation-delay: 120ms; }
+.animate-delay-3 { animation-delay: 190ms; }
+.animate-delay-4 { animation-delay: 260ms; }
+
+/* Scroll reveal helper — content stays readable at all times (never trapped at opacity: 0) */
+.reveal-section {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--duration-reveal) var(--ease-out),
+    transform var(--duration-reveal) var(--ease-out);
+}
+
+.reveal-section.is-entering {
+  opacity: 1;
+  transform: translateY(8px);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Drawer transition */
+.drawer-panel {
+  transform: translateX(-100%);
+  transition: transform var(--duration-panel) var(--ease-drawer);
+}
+
+.drawer-panel[data-open='true'] {
+  transform: translateX(0);
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  background-color: var(--he-ivory-200);
+  color: var(--he-obsidian-950);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  transition: top var(--duration-press) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---- Reduced Motion: preserve comprehension, remove travel ---- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-cover-arrive,
+  .animate-text-arrive {
+    animation: none;
+  }
+
+  .reveal-section,
+  .reveal-section.is-entering,
+  .reveal-section.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .drawer-panel {
+    transition: none;
+  }
+
+  .press-subtle:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* ---- Print Stylesheet for clean chapter printing ---- */
+@media print {
+  body::before,
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body, html {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  .reading-prose {
+    max-width: 100%;
+    color: #111 !important;
+  }
+}

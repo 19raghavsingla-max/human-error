@@ -1,0 +1,1076 @@
+{
+  "title": "HUMAN ERROR",
+  "subtitle": "Philosophical Nonfiction",
+  "author": "Raghav Singla",
+  "edition": "Final Proof Edition · v5.0",
+  "copyright": "© 2026 Raghav Singla. All rights reserved.",
+  "printSpec": "6 × 9 in trim · 152.4 × 228.6 mm · 330 pages",
+  "totalPages": 330,
+  "totalParts": 6,
+  "totalChapters": 115,
+  "totalWords": 79085,
+  "epigraph": "The mind is the instrument through which reality is understood—and sometimes one of the obstacles to understanding it.",
+  "backCoverDescription": [
+    "Across six parts and one hundred fifteen chapters, HUMAN ERROR examines the quiet fractures between what happens, what we remember, and what we come to believe. It investigates how memory revises shared history, how unspoken expectations reshape intimacy, how ambition turns comparison into a measure of worth, and how both individuals and institutions defend certainties that no longer survive scrutiny.",
+    "Written without polemic or easy consolation, this inquiry asks a harder question than whether we are right: how much of our reality is discovered, and how much is constructed to protect the observer?"
+  ],
+  "noteBeforeReading": [
+    "This book is not an attempt to provide a final theory of human nature. It is an examination of the explanations people build around themselves, one another and the world they inhabit.",
+    "The reflections that follow move through perception, identity, relationships, ambition, power, responsibility, time and the search for meaning. They do not ask the reader to accept a single position. They ask the reader to notice how quickly an interpretation can become a certainty, and how easily certainty can begin protecting itself from examination.",
+    "Some passages approach a question from more than one direction. That is deliberate. Human experience rarely becomes clearer when every contradiction is forced into a simple answer. Where two explanations appear to compete, the intention is not to declare them equally true, but to consider what each reveals, what it overlooks and what evidence might change the judgement.",
+    "The title refers not to a defect that belongs to one person, but to a recurring possibility in the human condition: the observer can mistake an interpretation for the world itself. The mind is the instrument through which reality is understood, and sometimes one of the obstacles to understanding it.",
+    "Read these pages as questions to think with, not conclusions to inherit."
+  ],
+  "parts": [
+    {
+      "number": 1,
+      "title": "The Stories We Live Inside",
+      "pageStart": 9,
+      "chapterStart": 1,
+      "chapterEnd": 20,
+      "intro": "We begin with the distance between an event and the meaning assigned to it. Memory, belief, identity and the desire to be understood shape the first account of the world. Before examining what people believe, we must look at how a belief becomes part of the person who holds it."
+    },
+    {
+      "number": 2,
+      "title": "The Lives We Construct",
+      "pageStart": 83,
+      "chapterStart": 21,
+      "chapterEnd": 44,
+      "intro": "Desire, ambition, freedom and time are not experienced in isolation. They are shaped by what people admire, what they fear losing and what they imagine a life should become. These reflections turn from the stories people inherit towards the lives they attempt to build."
+    },
+    {
+      "number": 3,
+      "title": "The World Between Us",
+      "pageStart": 161,
+      "chapterStart": 45,
+      "chapterEnd": 60,
+      "intro": "No observer sees everything. Knowledge is shared, filtered, contested and sometimes used as power. This section considers how different perspectives can reveal a fuller reality—and how institutions, judgement and comparison can distort it."
+    },
+    {
+      "number": 4,
+      "title": "The Cost of Becoming",
+      "pageStart": 215,
+      "chapterStart": 61,
+      "chapterEnd": 83,
+      "intro": "A life is formed not only by what a person wants, but by what they repeatedly choose, what they owe others and what they are willing to sacrifice. Here the questions move through achievement, value, intimacy, responsibility, morality and the unequal conditions under which choices are made."
+    },
+    {
+      "number": 5,
+      "title": "The Stories That Govern Us",
+      "pageStart": 264,
+      "chapterStart": 84,
+      "chapterEnd": 105,
+      "intro": "The world does not merely present information; it rewards some appearances, amplifies some voices and makes certain explanations easier to accept. These reflections examine attention, collective belief, social inheritance, memory and the comfort of believing that reality can be completely explained."
+    },
+    {
+      "number": 6,
+      "title": "What Remains",
+      "pageStart": 308,
+      "chapterStart": 106,
+      "chapterEnd": 115,
+      "intro": "The final movement returns to the person doing the examining. Change, choice, suffering, time and mortality narrow the distance between abstract questions and the life that must still be lived. The book ends where its deepest question began: with the limits of the observer."
+    }
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "partNumber": 1,
+      "title": "The Same Event, Two Different Worlds",
+      "pageStart": 10,
+      "wordCount": 448,
+      "readingMinutes": 3
+    },
+    {
+      "number": 2,
+      "partNumber": 1,
+      "title": "When an Explanation Becomes a Belief",
+      "pageStart": 11,
+      "wordCount": 466,
+      "readingMinutes": 3
+    },
+    {
+      "number": 3,
+      "partNumber": 1,
+      "title": "When a Belief Becomes Part of Who We Are",
+      "pageStart": 13,
+      "wordCount": 670,
+      "readingMinutes": 4
+    },
+    {
+      "number": 4,
+      "partNumber": 1,
+      "title": "When the Truth Becomes Difficult to Accept",
+      "pageStart": 16,
+      "wordCount": 584,
+      "readingMinutes": 3
+    },
+    {
+      "number": 5,
+      "partNumber": 1,
+      "title": "When Doubt Becomes Another Certainty",
+      "pageStart": 18,
+      "wordCount": 937,
+      "readingMinutes": 5
+    },
+    {
+      "number": 6,
+      "partNumber": 1,
+      "title": "The Distance Between Knowing Someone and Understanding Them",
+      "pageStart": 22,
+      "wordCount": 903,
+      "readingMinutes": 5
+    },
+    {
+      "number": 7,
+      "partNumber": 1,
+      "title": "When Being Disbelieved Becomes Another Wound",
+      "pageStart": 25,
+      "wordCount": 982,
+      "readingMinutes": 5
+    },
+    {
+      "number": 8,
+      "partNumber": 1,
+      "title": "When Love Has Two Different Meanings",
+      "pageStart": 29,
+      "wordCount": 963,
+      "readingMinutes": 5
+    },
+    {
+      "number": 9,
+      "partNumber": 1,
+      "title": "The Expectations Nobody Agreed To",
+      "pageStart": 32,
+      "wordCount": 1054,
+      "readingMinutes": 5
+    },
+    {
+      "number": 10,
+      "partNumber": 1,
+      "title": "The Difference Between Forgiving and Allowing",
+      "pageStart": 36,
+      "wordCount": 1108,
+      "readingMinutes": 6
+    },
+    {
+      "number": 11,
+      "partNumber": 1,
+      "title": "The Reasons People Stay",
+      "pageStart": 40,
+      "wordCount": 1106,
+      "readingMinutes": 6
+    },
+    {
+      "number": 12,
+      "partNumber": 1,
+      "title": "The Loneliness of Being Surrounded",
+      "pageStart": 45,
+      "wordCount": 1149,
+      "readingMinutes": 6
+    },
+    {
+      "number": 13,
+      "partNumber": 1,
+      "title": "The Illusion of Knowing Someone",
+      "pageStart": 49,
+      "wordCount": 1107,
+      "readingMinutes": 6
+    },
+    {
+      "number": 14,
+      "partNumber": 1,
+      "title": "When One Person Becomes Everyone",
+      "pageStart": 53,
+      "wordCount": 1366,
+      "readingMinutes": 7
+    },
+    {
+      "number": 15,
+      "partNumber": 1,
+      "title": "Before We Learn to Question",
+      "pageStart": 59,
+      "wordCount": 1268,
+      "readingMinutes": 6
+    },
+    {
+      "number": 16,
+      "partNumber": 1,
+      "title": "When Normal Becomes Right",
+      "pageStart": 64,
+      "wordCount": 1339,
+      "readingMinutes": 7
+    },
+    {
+      "number": 17,
+      "partNumber": 1,
+      "title": "Who Has the Right to Define Reality?",
+      "pageStart": 69,
+      "wordCount": 950,
+      "readingMinutes": 5
+    },
+    {
+      "number": 18,
+      "partNumber": 1,
+      "title": "The Unequal Weight of Being Human",
+      "pageStart": 73,
+      "wordCount": 880,
+      "readingMinutes": 4
+    },
+    {
+      "number": 19,
+      "partNumber": 1,
+      "title": "When Fairness Depends on Where We Stand",
+      "pageStart": 76,
+      "wordCount": 794,
+      "readingMinutes": 4
+    },
+    {
+      "number": 20,
+      "partNumber": 1,
+      "title": "The Person We Need to Believe We Are",
+      "pageStart": 79,
+      "wordCount": 993,
+      "readingMinutes": 5
+    },
+    {
+      "number": 21,
+      "partNumber": 2,
+      "title": "The Freedom to Become Someone Else",
+      "pageStart": 84,
+      "wordCount": 791,
+      "readingMinutes": 4
+    },
+    {
+      "number": 22,
+      "partNumber": 2,
+      "title": "The Desires We Mistake for Our Own",
+      "pageStart": 87,
+      "wordCount": 852,
+      "readingMinutes": 4
+    },
+    {
+      "number": 23,
+      "partNumber": 2,
+      "title": "The Endless Distance Between Enough and More",
+      "pageStart": 90,
+      "wordCount": 781,
+      "readingMinutes": 4
+    },
+    {
+      "number": 24,
+      "partNumber": 2,
+      "title": "The Fear of Being Ordinary",
+      "pageStart": 93,
+      "wordCount": 813,
+      "readingMinutes": 4
+    },
+    {
+      "number": 25,
+      "partNumber": 2,
+      "title": "The Price of Becoming",
+      "pageStart": 96,
+      "wordCount": 823,
+      "readingMinutes": 4
+    },
+    {
+      "number": 26,
+      "partNumber": 2,
+      "title": "The Life That Exists Outside Achievement",
+      "pageStart": 99,
+      "wordCount": 780,
+      "readingMinutes": 4
+    },
+    {
+      "number": 27,
+      "partNumber": 2,
+      "title": "The Strength of Needing Someone",
+      "pageStart": 102,
+      "wordCount": 800,
+      "readingMinutes": 4
+    },
+    {
+      "number": 28,
+      "partNumber": 2,
+      "title": "The Limits of Being There for Someone",
+      "pageStart": 105,
+      "wordCount": 698,
+      "readingMinutes": 4
+    },
+    {
+      "number": 29,
+      "partNumber": 2,
+      "title": "The Expectations of Being Understood",
+      "pageStart": 108,
+      "wordCount": 842,
+      "readingMinutes": 4
+    },
+    {
+      "number": 30,
+      "partNumber": 2,
+      "title": "When Two Truths Refuse to Meet",
+      "pageStart": 111,
+      "wordCount": 799,
+      "readingMinutes": 4
+    },
+    {
+      "number": 31,
+      "partNumber": 2,
+      "title": "When a Group Begins Thinking for You",
+      "pageStart": 114,
+      "wordCount": 828,
+      "readingMinutes": 4
+    },
+    {
+      "number": 32,
+      "partNumber": 2,
+      "title": "The Comfort of Having Someone to Blame",
+      "pageStart": 118,
+      "wordCount": 894,
+      "readingMinutes": 5
+    },
+    {
+      "number": 33,
+      "partNumber": 2,
+      "title": "The Difference Between Being Guilty and Being Responsible",
+      "pageStart": 121,
+      "wordCount": 779,
+      "readingMinutes": 4
+    },
+    {
+      "number": 34,
+      "partNumber": 2,
+      "title": "The Person Who Changes, and the Person Who Pretends To",
+      "pageStart": 124,
+      "wordCount": 783,
+      "readingMinutes": 4
+    },
+    {
+      "number": 35,
+      "partNumber": 2,
+      "title": "The Freedom We Think We Have",
+      "pageStart": 127,
+      "wordCount": 774,
+      "readingMinutes": 4
+    },
+    {
+      "number": 36,
+      "partNumber": 2,
+      "title": "The Things We Cannot Control",
+      "pageStart": 130,
+      "wordCount": 812,
+      "readingMinutes": 4
+    },
+    {
+      "number": 37,
+      "partNumber": 2,
+      "title": "The Future That Never Arrives",
+      "pageStart": 133,
+      "wordCount": 805,
+      "readingMinutes": 4
+    },
+    {
+      "number": 38,
+      "partNumber": 2,
+      "title": "The Weight of What Cannot Be Repeated",
+      "pageStart": 137,
+      "wordCount": 875,
+      "readingMinutes": 4
+    },
+    {
+      "number": 39,
+      "partNumber": 2,
+      "title": "The Lives That Exist in Our Imagination",
+      "pageStart": 140,
+      "wordCount": 747,
+      "readingMinutes": 4
+    },
+    {
+      "number": 40,
+      "partNumber": 2,
+      "title": "The Knowledge That Life Is Limited",
+      "pageStart": 143,
+      "wordCount": 928,
+      "readingMinutes": 5
+    },
+    {
+      "number": 41,
+      "partNumber": 2,
+      "title": "The Meaning We Expect Life to Give Us",
+      "pageStart": 147,
+      "wordCount": 918,
+      "readingMinutes": 5
+    },
+    {
+      "number": 42,
+      "partNumber": 2,
+      "title": "When Meaning Begins to Disappear",
+      "pageStart": 151,
+      "wordCount": 866,
+      "readingMinutes": 4
+    },
+    {
+      "number": 43,
+      "partNumber": 2,
+      "title": "Who Remains When Everything Is Taken Away?",
+      "pageStart": 154,
+      "wordCount": 771,
+      "readingMinutes": 4
+    },
+    {
+      "number": 44,
+      "partNumber": 2,
+      "title": "Is There Really a Permanent Self?",
+      "pageStart": 157,
+      "wordCount": 867,
+      "readingMinutes": 4
+    },
+    {
+      "number": 45,
+      "partNumber": 3,
+      "title": "The Observer Who Cannot Stand Outside",
+      "pageStart": 162,
+      "wordCount": 841,
+      "readingMinutes": 4
+    },
+    {
+      "number": 46,
+      "partNumber": 3,
+      "title": "When Different Perspectives Reveal the Same Reality",
+      "pageStart": 165,
+      "wordCount": 901,
+      "readingMinutes": 5
+    },
+    {
+      "number": 47,
+      "partNumber": 3,
+      "title": "The Things We Believe Without Discovering",
+      "pageStart": 169,
+      "wordCount": 924,
+      "readingMinutes": 5
+    },
+    {
+      "number": 48,
+      "partNumber": 3,
+      "title": "When Information Becomes Difficult to Escape",
+      "pageStart": 173,
+      "wordCount": 1000,
+      "readingMinutes": 5
+    },
+    {
+      "number": 49,
+      "partNumber": 3,
+      "title": "The Reality We Are Shown",
+      "pageStart": 177,
+      "wordCount": 800,
+      "readingMinutes": 4
+    },
+    {
+      "number": 50,
+      "partNumber": 3,
+      "title": "The People Who Remain Unseen",
+      "pageStart": 180,
+      "wordCount": 857,
+      "readingMinutes": 4
+    },
+    {
+      "number": 51,
+      "partNumber": 3,
+      "title": "When We Become the Ones Who Judge",
+      "pageStart": 183,
+      "wordCount": 687,
+      "readingMinutes": 4
+    },
+    {
+      "number": 52,
+      "partNumber": 3,
+      "title": "When Understanding Is Mistaken for Excusing",
+      "pageStart": 186,
+      "wordCount": 777,
+      "readingMinutes": 4
+    },
+    {
+      "number": 53,
+      "partNumber": 3,
+      "title": "The Imperfect People Behind Perfect Rules",
+      "pageStart": 189,
+      "wordCount": 736,
+      "readingMinutes": 4
+    },
+    {
+      "number": 54,
+      "partNumber": 3,
+      "title": "The Security We Exchange for Freedom",
+      "pageStart": 192,
+      "wordCount": 686,
+      "readingMinutes": 4
+    },
+    {
+      "number": 55,
+      "partNumber": 3,
+      "title": "The Power That Does Not Need to Command",
+      "pageStart": 195,
+      "wordCount": 677,
+      "readingMinutes": 4
+    },
+    {
+      "number": 56,
+      "partNumber": 3,
+      "title": "The Standards We Use Against Ourselves",
+      "pageStart": 198,
+      "wordCount": 782,
+      "readingMinutes": 4
+    },
+    {
+      "number": 57,
+      "partNumber": 3,
+      "title": "The Other Person Becomes the Measurement",
+      "pageStart": 201,
+      "wordCount": 763,
+      "readingMinutes": 4
+    },
+    {
+      "number": 58,
+      "partNumber": 3,
+      "title": "When Someone Else’s Success Becomes Personal",
+      "pageStart": 205,
+      "wordCount": 760,
+      "readingMinutes": 4
+    },
+    {
+      "number": 59,
+      "partNumber": 3,
+      "title": "The Qualities We Admire Until They Challenge Us",
+      "pageStart": 208,
+      "wordCount": 738,
+      "readingMinutes": 4
+    },
+    {
+      "number": 60,
+      "partNumber": 3,
+      "title": "The Need to Stand Above Someone",
+      "pageStart": 211,
+      "wordCount": 775,
+      "readingMinutes": 4
+    },
+    {
+      "number": 61,
+      "partNumber": 4,
+      "title": "When the Pursuit Becomes the Prison",
+      "pageStart": 216,
+      "wordCount": 716,
+      "readingMinutes": 4
+    },
+    {
+      "number": 62,
+      "partNumber": 4,
+      "title": "The Finish Line That Keeps Moving",
+      "pageStart": 219,
+      "wordCount": 680,
+      "readingMinutes": 4
+    },
+    {
+      "number": 63,
+      "partNumber": 4,
+      "title": "The Life That Happens Between Destinations",
+      "pageStart": 221,
+      "wordCount": 533,
+      "readingMinutes": 3
+    },
+    {
+      "number": 64,
+      "partNumber": 4,
+      "title": "The Value of What Cannot Be Measured",
+      "pageStart": 223,
+      "wordCount": 559,
+      "readingMinutes": 3
+    },
+    {
+      "number": 65,
+      "partNumber": 4,
+      "title": "When a Human Being Becomes a Transaction",
+      "pageStart": 226,
+      "wordCount": 505,
+      "readingMinutes": 3
+    },
+    {
+      "number": 66,
+      "partNumber": 4,
+      "title": "The Cost of Being Needed",
+      "pageStart": 228,
+      "wordCount": 466,
+      "readingMinutes": 3
+    },
+    {
+      "number": 67,
+      "partNumber": 4,
+      "title": "The Burden of Being the Strong One",
+      "pageStart": 229,
+      "wordCount": 449,
+      "readingMinutes": 3
+    },
+    {
+      "number": 68,
+      "partNumber": 4,
+      "title": "The Risk of Letting Someone In",
+      "pageStart": 231,
+      "wordCount": 545,
+      "readingMinutes": 3
+    },
+    {
+      "number": 69,
+      "partNumber": 4,
+      "title": "The Memory of Being Hurt",
+      "pageStart": 233,
+      "wordCount": 488,
+      "readingMinutes": 3
+    },
+    {
+      "number": 70,
+      "partNumber": 4,
+      "title": "The Person We Keep Punishing",
+      "pageStart": 235,
+      "wordCount": 512,
+      "readingMinutes": 3
+    },
+    {
+      "number": 71,
+      "partNumber": 4,
+      "title": "The Promises We Make on Behalf of Tomorrow",
+      "pageStart": 237,
+      "wordCount": 516,
+      "readingMinutes": 3
+    },
+    {
+      "number": 72,
+      "partNumber": 4,
+      "title": "The Difference Between Changing and Escaping",
+      "pageStart": 239,
+      "wordCount": 505,
+      "readingMinutes": 3
+    },
+    {
+      "number": 73,
+      "partNumber": 4,
+      "title": "The Comfort of Starting Again",
+      "pageStart": 241,
+      "wordCount": 489,
+      "readingMinutes": 3
+    },
+    {
+      "number": 74,
+      "partNumber": 4,
+      "title": "The Person We Become Through Repetition",
+      "pageStart": 243,
+      "wordCount": 493,
+      "readingMinutes": 3
+    },
+    {
+      "number": 75,
+      "partNumber": 4,
+      "title": "The Morality of Convenience",
+      "pageStart": 245,
+      "wordCount": 453,
+      "readingMinutes": 3
+    },
+    {
+      "number": 76,
+      "partNumber": 4,
+      "title": "The Goodness We Want Others to See",
+      "pageStart": 247,
+      "wordCount": 505,
+      "readingMinutes": 3
+    },
+    {
+      "number": 77,
+      "partNumber": 4,
+      "title": "The Difference Between Intention and Impact",
+      "pageStart": 249,
+      "wordCount": 460,
+      "readingMinutes": 3
+    },
+    {
+      "number": 78,
+      "partNumber": 4,
+      "title": "The Silence That Takes a Side",
+      "pageStart": 251,
+      "wordCount": 464,
+      "readingMinutes": 3
+    },
+    {
+      "number": 79,
+      "partNumber": 4,
+      "title": "When Everyone Is Responsible, Nobody Feels Responsible",
+      "pageStart": 253,
+      "wordCount": 525,
+      "readingMinutes": 3
+    },
+    {
+      "number": 80,
+      "partNumber": 4,
+      "title": "The Price of Power",
+      "pageStart": 255,
+      "wordCount": 519,
+      "readingMinutes": 3
+    },
+    {
+      "number": 81,
+      "partNumber": 4,
+      "title": "The Freedom to Say No",
+      "pageStart": 257,
+      "wordCount": 513,
+      "readingMinutes": 3
+    },
+    {
+      "number": 82,
+      "partNumber": 4,
+      "title": "The Things We Call Our Own Choices",
+      "pageStart": 259,
+      "wordCount": 495,
+      "readingMinutes": 3
+    },
+    {
+      "number": 83,
+      "partNumber": 4,
+      "title": "The Invisible Competition",
+      "pageStart": 261,
+      "wordCount": 490,
+      "readingMinutes": 3
+    },
+    {
+      "number": 84,
+      "partNumber": 5,
+      "title": "The World That Rewards Appearance",
+      "pageStart": 265,
+      "wordCount": 494,
+      "readingMinutes": 3
+    },
+    {
+      "number": 85,
+      "partNumber": 5,
+      "title": "The Business of Attention",
+      "pageStart": 267,
+      "wordCount": 529,
+      "readingMinutes": 3
+    },
+    {
+      "number": 86,
+      "partNumber": 5,
+      "title": "The Opinions We Inherit From the Crowd",
+      "pageStart": 269,
+      "wordCount": 479,
+      "readingMinutes": 3
+    },
+    {
+      "number": 87,
+      "partNumber": 5,
+      "title": "The Fear of Thinking Alone",
+      "pageStart": 271,
+      "wordCount": 395,
+      "readingMinutes": 2
+    },
+    {
+      "number": 88,
+      "partNumber": 5,
+      "title": "The Difference Between Being Certain and Being Right",
+      "pageStart": 272,
+      "wordCount": 503,
+      "readingMinutes": 3
+    },
+    {
+      "number": 89,
+      "partNumber": 5,
+      "title": "The Truth That Arrives Too Late",
+      "pageStart": 274,
+      "wordCount": 502,
+      "readingMinutes": 3
+    },
+    {
+      "number": 90,
+      "partNumber": 5,
+      "title": "The Weight of an Unchosen Life",
+      "pageStart": 276,
+      "wordCount": 449,
+      "readingMinutes": 3
+    },
+    {
+      "number": 91,
+      "partNumber": 5,
+      "title": "The Unequal Freedom to Make Mistakes",
+      "pageStart": 278,
+      "wordCount": 443,
+      "readingMinutes": 3
+    },
+    {
+      "number": 92,
+      "partNumber": 5,
+      "title": "The Inheritance Nobody Remembers Receiving",
+      "pageStart": 280,
+      "wordCount": 486,
+      "readingMinutes": 3
+    },
+    {
+      "number": 93,
+      "partNumber": 5,
+      "title": "The People Who Pay for Our Choices",
+      "pageStart": 282,
+      "wordCount": 482,
+      "readingMinutes": 3
+    },
+    {
+      "number": 94,
+      "partNumber": 5,
+      "title": "The Invisible Debts Between People",
+      "pageStart": 283,
+      "wordCount": 502,
+      "readingMinutes": 3
+    },
+    {
+      "number": 95,
+      "partNumber": 5,
+      "title": "The Price of Being Remembered",
+      "pageStart": 285,
+      "wordCount": 488,
+      "readingMinutes": 3
+    },
+    {
+      "number": 96,
+      "partNumber": 5,
+      "title": "The World That Continues Without Us",
+      "pageStart": 287,
+      "wordCount": 508,
+      "readingMinutes": 3
+    },
+    {
+      "number": 97,
+      "partNumber": 5,
+      "title": "The Loneliness of Different Realities",
+      "pageStart": 289,
+      "wordCount": 456,
+      "readingMinutes": 3
+    },
+    {
+      "number": 98,
+      "partNumber": 5,
+      "title": "The Stories We Tell About Other People",
+      "pageStart": 291,
+      "wordCount": 498,
+      "readingMinutes": 3
+    },
+    {
+      "number": 99,
+      "partNumber": 5,
+      "title": "The Truth That Changes With Distance",
+      "pageStart": 293,
+      "wordCount": 439,
+      "readingMinutes": 2
+    },
+    {
+      "number": 100,
+      "partNumber": 5,
+      "title": "The Comfort of a Complete Explanation",
+      "pageStart": 295,
+      "wordCount": 475,
+      "readingMinutes": 3
+    },
+    {
+      "number": 101,
+      "partNumber": 5,
+      "title": "The Things Reality Refuses to Explain",
+      "pageStart": 297,
+      "wordCount": 501,
+      "readingMinutes": 3
+    },
+    {
+      "number": 102,
+      "partNumber": 5,
+      "title": "The Difference Between Acceptance and Surrender",
+      "pageStart": 299,
+      "wordCount": 490,
+      "readingMinutes": 3
+    },
+    {
+      "number": 103,
+      "partNumber": 5,
+      "title": "The Person Who Questions Everything Except Themselves",
+      "pageStart": 301,
+      "wordCount": 475,
+      "readingMinutes": 3
+    },
+    {
+      "number": 104,
+      "partNumber": 5,
+      "title": "The Comfort of Being the Exception",
+      "pageStart": 303,
+      "wordCount": 475,
+      "readingMinutes": 3
+    },
+    {
+      "number": 105,
+      "partNumber": 5,
+      "title": "The Difference Between Seeing and Changing",
+      "pageStart": 305,
+      "wordCount": 491,
+      "readingMinutes": 3
+    },
+    {
+      "number": 106,
+      "partNumber": 6,
+      "title": "The Person We Are Still Becoming",
+      "pageStart": 309,
+      "wordCount": 456,
+      "readingMinutes": 3
+    },
+    {
+      "number": 107,
+      "partNumber": 6,
+      "title": "The Burden of Having to Choose",
+      "pageStart": 310,
+      "wordCount": 463,
+      "readingMinutes": 3
+    },
+    {
+      "number": 108,
+      "partNumber": 6,
+      "title": "The Freedom That Comes With a Cost",
+      "pageStart": 312,
+      "wordCount": 470,
+      "readingMinutes": 3
+    },
+    {
+      "number": 109,
+      "partNumber": 6,
+      "title": "The Suffering That Has No Explanation",
+      "pageStart": 314,
+      "wordCount": 458,
+      "readingMinutes": 3
+    },
+    {
+      "number": 110,
+      "partNumber": 6,
+      "title": "The Time We Cannot Negotiate With",
+      "pageStart": 316,
+      "wordCount": 517,
+      "readingMinutes": 3
+    },
+    {
+      "number": 111,
+      "partNumber": 6,
+      "title": "The Fear of Disappearing",
+      "pageStart": 318,
+      "wordCount": 540,
+      "readingMinutes": 3
+    },
+    {
+      "number": 112,
+      "partNumber": 6,
+      "title": "The Meaning We Leave Behind",
+      "pageStart": 320,
+      "wordCount": 552,
+      "readingMinutes": 3
+    },
+    {
+      "number": 113,
+      "partNumber": 6,
+      "title": "The World We Thought We Understood",
+      "pageStart": 322,
+      "wordCount": 550,
+      "readingMinutes": 3
+    },
+    {
+      "number": 114,
+      "partNumber": 6,
+      "title": "The Person Behind Every Perspective",
+      "pageStart": 324,
+      "wordCount": 554,
+      "readingMinutes": 3
+    },
+    {
+      "number": 115,
+      "partNumber": 6,
+      "title": "The Question That Remains",
+      "pageStart": 326,
+      "wordCount": 688,
+      "readingMinutes": 4
+    }
+  ],
+  "references": [
+    {
+      "number": 1,
+      "chapter": 3,
+      "topic": "Identity-Protective Reasoning",
+      "citation": "Kahan, Dan M. 2013. “Ideology, Motivated Reasoning, and Cognitive Reflection.” Judgment and Decision Making 8 (4): 407–424.",
+      "year": 2013,
+      "authors": "Kahan, Dan M.",
+      "workTitle": "Ideology, Motivated Reasoning, and Cognitive Reflection",
+      "venue": "Judgment and Decision Making 8 (4): 407–424",
+      "verifiedUrl": "https://doi.org/10.1017/S1930297500005271"
+    },
+    {
+      "number": 2,
+      "chapter": 4,
+      "topic": "Cognitive Dissonance",
+      "citation": "Festinger, Leon. 1957. A Theory of Cognitive Dissonance. Stanford, CA: Stanford University Press.",
+      "year": 1957,
+      "authors": "Festinger, Leon",
+      "workTitle": "A Theory of Cognitive Dissonance",
+      "venue": "Stanford, CA: Stanford University Press",
+      "verifiedUrl": null
+    },
+    {
+      "number": 3,
+      "chapter": 4,
+      "topic": "Empirical Belief Revision",
+      "citation": "Anglin, Stephanie M. 2019. “Do Beliefs Yield to Evidence? Examining Belief Perseverance vs. Change in Response to Congruent Empirical Findings.” Journal of Experimental Social Psychology 82: 176–199.",
+      "year": 2019,
+      "authors": "Anglin, Stephanie M.",
+      "workTitle": "Do Beliefs Yield to Evidence? Examining Belief Perseverance vs. Change in Response to Congruent Empirical Findings",
+      "venue": "Journal of Experimental Social Psychology 82: 176–199",
+      "verifiedUrl": "https://doi.org/10.1016/j.jesp.2019.02.004"
+    },
+    {
+      "number": 4,
+      "chapter": 5,
+      "topic": "Fallibilism",
+      "citation": "Peirce, Charles Sanders. 1931–1958. Collected Papers of Charles Sanders Peirce. Edited by Charles Hartshorne, Paul Weiss, and Arthur W. Burks. Cambridge, MA: Harvard University Press.",
+      "year": 1931,
+      "authors": "Peirce, Charles Sanders",
+      "workTitle": "Collected Papers of Charles Sanders Peirce",
+      "venue": "Edited by Charles Hartshorne, Paul Weiss, and Arthur W. Burks. Cambridge, MA: Harvard University Press",
+      "verifiedUrl": null
+    },
+    {
+      "number": 5,
+      "chapter": 7,
+      "topic": "Testimonial Injustice",
+      "citation": "Fricker, Miranda. 2007. Epistemic Injustice: Power and the Ethics of Knowing. Oxford: Oxford University Press.",
+      "year": 2007,
+      "authors": "Fricker, Miranda",
+      "workTitle": "Epistemic Injustice: Power and the Ethics of Knowing",
+      "venue": "Oxford: Oxford University Press",
+      "verifiedUrl": "https://doi.org/10.1093/acprof:oso/9780198237907.001.0001"
+    },
+    {
+      "number": 6,
+      "chapter": 14,
+      "topic": "Social Categorisation",
+      "citation": "Tajfel, Henri, and John C. Turner. 1979. “An Integrative Theory of Intergroup Conflict.” In The Social Psychology of Intergroup Relations, edited by William G. Austin and Stephen Worchel, 33–47. Monterey, CA: Brooks/Cole.",
+      "year": 1979,
+      "authors": "Tajfel, Henri, and John C. Turner",
+      "workTitle": "An Integrative Theory of Intergroup Conflict",
+      "venue": "In The Social Psychology of Intergroup Relations, edited by William G. Austin and Stephen Worchel, 33–47. Monterey, CA: Brooks/Cole",
+      "verifiedUrl": null
+    },
+    {
+      "number": 7,
+      "chapter": 16,
+      "topic": "Descriptive and Injunctive Norms",
+      "citation": "Cialdini, Robert B., Raymond R. Reno, and Carl A. Kallgren. 1990. “A Focus Theory of Normative Conduct: Recycling the Concept of Norms to Reduce Littering in Public Places.” Journal of Personality and Social Psychology 58 (6): 1015–1026.",
+      "year": 1990,
+      "authors": "Cialdini, Robert B., Raymond R. Reno, and Carl A. Kallgren",
+      "workTitle": "A Focus Theory of Normative Conduct: Recycling the Concept of Norms to Reduce Littering in Public Places",
+      "venue": "Journal of Personality and Social Psychology 58 (6): 1015–1026",
+      "verifiedUrl": "https://doi.org/10.1037/0022-3514.58.6.1015"
+    }
+  ],
+  "aboutAuthor": "Raghav Singla is the author of HUMAN ERROR, a philosophical work concerned with the ways people interpret reality, construct identity and understand one another. His writing explores the tensions between perception and truth, freedom and circumstance, certainty and doubt, and the stories through which human beings make sense of their lives."
+}
