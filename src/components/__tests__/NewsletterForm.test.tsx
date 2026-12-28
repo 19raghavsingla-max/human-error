@@ -17,7 +17,7 @@ describe('NewsletterForm', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(/valid email/i);
   });
 
-  it('does not transmit email when endpoint is unconfigured in private preview', async () => {
+  it('does not transmit email when endpoint is unconfigured', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch');
     const user = userEvent.setup();
     render(<NewsletterForm />);
@@ -26,6 +26,6 @@ describe('NewsletterForm', () => {
     await user.click(screen.getByRole('button', { name: /notify me/i }));
 
     expect(fetchSpy).not.toHaveBeenCalled();
-    expect(screen.getByRole('status')).toHaveTextContent(/not active during private preview/i);
+    expect(screen.getByRole('status')).toHaveTextContent(/not configured on this deployment yet/i);
   });
 });

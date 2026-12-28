@@ -5,10 +5,8 @@ import {
   ArrowLeft,
   ArrowRight,
   Bookmark,
-  BookOpen,
   ExternalLink,
   List,
-  Lock,
   Moon,
   Sun,
   Type,
@@ -17,7 +15,6 @@ import {
 import { EASE_EDITORIAL, TRANSITION_DRAWER } from '../lib/motion';
 import {
   BOOK_CATALOG,
-  PUBLICATION_MODE,
   formatRomanPart,
   getAdjacentChapters,
   getChapterContent,
@@ -82,9 +79,18 @@ export function ChapterPage() {
 
   useEffect(() => {
     if (!chapter) return;
+    if (!chapter) return;
+    const excerptLead = body?.paragraphs[0]
+      ? body.paragraphs[0].replace(/\[\^\d+\]|\*/g, '').slice(0, 150)
+      : '';
+    const desc = excerptLead
+      ? `${excerptLead}${excerptLead.length >= 150 ? '…' : ''} — Chapter ${chapter.number} of HUMAN ERROR by ${BOOK_CATALOG.author}.`
+      : part
+        ? `Part ${formatRomanPart(part.number)} — ${part.title}. ${BOOK_CATALOG.title} by ${BOOK_CATALOG.author}.`
+        : undefined;
     setDocumentTitle(
       `Chapter ${chapter.number}: ${chapter.title} — HUMAN ERROR`,
-      part ? `Part ${formatRomanPart(part.number)} — ${part.title}. ${BOOK_CATALOG.title} by ${BOOK_CATALOG.author}.` : undefined,
+      desc,
       { robotsIndexable: Boolean(body) },
     );
   }, [chapter, part, body]);
@@ -480,46 +486,20 @@ export function ChapterPage() {
           </>
         ) : (
           <section
-            aria-labelledby="preview-lock-heading"
-            className="mx-auto mt-12 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-6 py-10 sm:px-9 space-y-5"
+            aria-labelledby="chapter-unavailable-heading"
+            className="mx-auto mt-12 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-6 py-10 sm:px-9 space-y-4"
             style={{ maxWidth: MEASURE_MAP[prefs.measure] }}
           >
-            <div className="flex items-center gap-3 text-[var(--accent-brass)]">
-              <Lock className="h-5 w-5 shrink-0" aria-hidden="true" />
-              <p className="font-ui text-xs tracking-[0.18em] uppercase">
-                {PUBLICATION_MODE.replace('_', ' ')} · Chapter Protected
-              </p>
-            </div>
             <h2
-              id="preview-lock-heading"
+              id="chapter-unavailable-heading"
               className="font-display text-3xl font-normal text-[var(--text-heading)]"
             >
-              This chapter is withheld from the public bundle.
+              Chapter text unavailable in this build.
             </h2>
-            <p className="font-reading text-base sm:text-lg leading-[1.74] text-[var(--text-secondary)]">
-              The text of <em className="text-[var(--text-primary)]">{chapter.title}</em>{' '}
-              ({chapter.wordCount.toLocaleString('en-US')} words, print page&nbsp;{chapter.pageStart})
-              is intentionally excluded while the site operates in{' '}
-              <span className="font-ui text-xs tracking-[0.06em] uppercase text-[var(--text-primary)]">
-                {PUBLICATION_MODE}
-              </span>{' '}
-              mode. Full publication occurs only after explicit author approval.
+            <p className="font-reading text-base leading-[1.74] text-[var(--text-secondary)]">
+              Rebuild with <code className="font-ui text-xs">npm run build</code> (FULL_PUBLICATION
+              mode) to bundle all 115 chapters.
             </p>
-            <div className="flex flex-wrap gap-5 pt-2">
-              <Link
-                to={`/part/${part.number}`}
-                className="inline-flex min-h-[44px] items-center gap-2 font-ui text-xs tracking-[0.14em] uppercase text-[var(--accent-brass)] hover:text-[var(--text-heading)]"
-              >
-                <BookOpen className="h-4 w-4" aria-hidden="true" />
-                <span>Part {formatRomanPart(part.number)} Overview</span>
-              </Link>
-              <Link
-                to="/about#preface-heading"
-                className="inline-flex min-h-[44px] items-center gap-2 font-ui text-xs tracking-[0.14em] uppercase text-[var(--text-secondary)] hover:text-[var(--text-heading)]"
-              >
-                <span>Read Note Before Reading</span>
-              </Link>
-            </div>
           </section>
         )}
 

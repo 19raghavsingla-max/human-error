@@ -65,10 +65,10 @@ export function AuthorPage() {
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <Link
-                to="/contact"
+                to="/reviews"
                 className="inline-flex min-h-[44px] items-center gap-2 font-ui text-xs tracking-[0.14em] uppercase text-[var(--text-secondary)] hover:text-[var(--text-heading)] transition-colors"
               >
-                <span>Correspondence &amp; Corrections</span>
+                <span>Reader Reviews</span>
               </Link>
             </div>
           </div>

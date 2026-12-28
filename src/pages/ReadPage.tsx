@@ -1,14 +1,11 @@
 import { useEffect, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { ArrowRight, Bookmark, Lock, Search, X } from 'lucide-react';
+import { ArrowRight, Bookmark, Search, X } from 'lucide-react';
 import {
   BOOK_CATALOG,
-  IS_PRIVATE_PREVIEW,
-  PUBLICATION_MODE,
   formatRomanPart,
   getChapterMeta,
   getPartAccentVar,
-  isChapterAvailable,
   setDocumentTitle,
 } from '../lib/catalog';
 import { useReader } from '../context/ReaderContext';
@@ -71,8 +68,8 @@ export function ReadPage() {
               All {BOOK_CATALOG.totalChapters} Chapters
             </h1>
             <p className="font-reading text-lg leading-relaxed text-[var(--text-secondary)]">
-              Six parts, {BOOK_CATALOG.totalPages} print pages. Reading progress and bookmarks are
-              stored solely in this browser.
+              Six parts, {BOOK_CATALOG.totalPages} print pages — free to read online without
+              registration. Reading progress and bookmarks remain on this device.
             </p>
           </div>
           <div className="flex items-center gap-6 font-ui text-xs tracking-[0.14em] uppercase text-[var(--text-muted)] tabular-nums">
@@ -80,37 +77,6 @@ export function ReadPage() {
             <span>{bookmarks.length} saved</span>
           </div>
         </div>
-
-        {IS_PRIVATE_PREVIEW ? (
-          <div
-            role="note"
-            className="mt-4 flex items-start gap-3 rounded-[var(--radius-sm)] border border-[var(--accent-brass)]/35 bg-[var(--bg-surface)] px-4 py-3.5 max-w-[68ch]"
-          >
-            <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-brass)]" aria-hidden="true" />
-            <p className="font-ui text-xs leading-relaxed text-[var(--text-secondary)]">
-              <strong className="font-medium text-[var(--text-heading)]">
-                {PUBLICATION_MODE.replace('_', ' ')} mode is active.
-              </strong>{' '}
-              Complete chapter titles, page references, and part introductions are available for
-              editorial inspection. Chapter prose is intentionally excluded from this build until
-              publication is approved by the author.
-            </p>
-          </div>
-        ) : PUBLICATION_MODE === 'PUBLIC_EXCERPTS' ? (
-          <div
-            role="note"
-            className="mt-4 flex items-start gap-3 rounded-[var(--radius-sm)] border border-[var(--accent-teal)]/40 bg-[var(--bg-surface)] px-4 py-3.5 max-w-[68ch]"
-          >
-            <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-teal-text)]" aria-hidden="true" />
-            <p className="font-ui text-xs leading-relaxed text-[var(--text-secondary)]">
-              <strong className="font-medium text-[var(--text-heading)]">
-                Public Excerpts Edition.
-              </strong>{' '}
-              Chapters 1–3 are open to read in full right now. Chapters 4–115 remain withheld from
-              the public bundle pending explicit author approval.
-            </p>
-          </div>
-        ) : null}
       </header>
 
       {/* Resume & Bookmarks Strip */}
@@ -275,7 +241,6 @@ export function ReadPage() {
 
               <ol className="divide-y divide-[var(--border-subtle)]/65">
                 {chapters.map((chapter) => {
-                  const available = isChapterAvailable(chapter.number);
                   const isDone = progress.completedChapters.includes(chapter.number);
                   return (
                     <li key={chapter.number}>
@@ -296,12 +261,6 @@ export function ReadPage() {
                           {chapter.title}
                         </span>
                         <span className="flex items-center gap-3 font-ui text-[11px] tracking-[0.08em] uppercase text-[var(--text-muted)] tabular-nums">
-                          {!available && (
-                            <Lock
-                              className="h-3 w-3 text-[var(--text-muted)]"
-                              aria-label="Preview restricted"
-                            />
-                          )}
                           <span className="hidden sm:inline">{chapter.readingMinutes} min</span>
                           <span className="w-12 text-right">p.&nbsp;{chapter.pageStart}</span>
                         </span>

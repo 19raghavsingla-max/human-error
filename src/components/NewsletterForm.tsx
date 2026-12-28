@@ -34,7 +34,7 @@ export function NewsletterForm() {
     if (!SITE_CONFIG.newsletterEndpoint) {
       setSubmitState('unconfigured');
       setStatusMessage(
-        'Newsletter delivery is not active during private preview. No email address was transmitted or stored.',
+        'Edition update emails are not configured on this deployment yet. No email address was transmitted or stored.',
       );
       return;
     }
@@ -123,8 +123,8 @@ export function NewsletterForm() {
       {!statusMessage && !validationError && (
         <p className="font-ui text-xs leading-relaxed text-[var(--text-muted)]">
           {isConfigured
-            ? 'Occasional notices when new chapters or editions are approved. No third-party marketing.'
-            : 'Subscription endpoint pending public release. No addresses are stored in private preview.'}
+            ? 'Occasional notes when future revisions are published. No third-party marketing.'
+            : 'All 115 chapters are already free to read online. Email notices activate once configured.'}
         </p>
       )}
     </form>

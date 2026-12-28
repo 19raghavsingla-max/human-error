@@ -92,17 +92,27 @@ function ensureBookJsonLd(): void {
   const script = document.createElement('script');
   script.id = id;
   script.type = 'application/ld+json';
-  script.textContent = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'Book',
-    name: BOOK_CATALOG.title,
-    author: { '@type': 'Person', name: BOOK_CATALOG.author },
-    bookEdition: BOOK_CATALOG.edition,
-    numberOfPages: BOOK_CATALOG.totalPages,
-    inLanguage: 'en',
-    genre: BOOK_CATALOG.subtitle,
-    url: SITE_URL,
-  });
+  script.textContent = JSON.stringify([
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Book',
+      name: BOOK_CATALOG.title,
+      author: { '@type': 'Person', name: BOOK_CATALOG.author },
+      bookEdition: BOOK_CATALOG.edition,
+      numberOfPages: BOOK_CATALOG.totalPages,
+      inLanguage: 'en',
+      genre: BOOK_CATALOG.subtitle,
+      isAccessibleForFree: true,
+      url: SITE_URL,
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: BOOK_CATALOG.title,
+      url: SITE_URL,
+      inLanguage: 'en',
+    },
+  ]);
   document.head.appendChild(script);
 }
 

@@ -1,29 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router';
 
-describe('Configured external integration states', () => {
+describe('Configured newsletter integration states', () => {
   afterEach(() => {
     vi.unstubAllEnvs();
     vi.resetModules();
     vi.restoreAllMocks();
-  });
-
-  it('renders SupportPage external HTTPS link safely when configured', async () => {
-    vi.stubEnv('VITE_SUPPORT_PAYMENT_URL', 'https://payments.example.com/support');
-    vi.stubEnv('VITE_SUPPORT_PROVIDER_NAME', 'Example Pay');
-    const { SupportPage } = await import('../SupportPage');
-
-    render(
-      <MemoryRouter>
-        <SupportPage />
-      </MemoryRouter>,
-    );
-
-    const link = screen.getByRole('link', { name: /continue to example pay/i });
-    expect(link).toHaveAttribute('href', 'https://payments.example.com/support');
-    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
   it('handles NewsletterForm HTTPS POST success and network error states', async () => {

@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
 import { AnimatePresence, MotionConfig } from 'motion/react';
 import { ReaderProvider } from './context/ReaderContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -11,8 +11,7 @@ import { PartPage } from './pages/PartPage';
 import { ChapterPage } from './pages/ChapterPage';
 import { AuthorPage } from './pages/AuthorPage';
 import { ReferencesPage } from './pages/ReferencesPage';
-import { SupportPage } from './pages/SupportPage';
-import { ContactPage } from './pages/ContactPage';
+import { ReviewsPage } from './pages/ReviewsPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 function AnimatedRoutes() {
@@ -28,8 +27,9 @@ function AnimatedRoutes() {
         <Route path="/part/:partNumber" element={<PageTransition><PartPage /></PageTransition>} />
         <Route path="/author" element={<PageTransition><AuthorPage /></PageTransition>} />
         <Route path="/references" element={<PageTransition><ReferencesPage /></PageTransition>} />
-        <Route path="/support" element={<PageTransition><SupportPage /></PageTransition>} />
-        <Route path="/contact" element={<PageTransition><ContactPage /></PageTransition>} />
+        <Route path="/reviews" element={<PageTransition><ReviewsPage /></PageTransition>} />
+        <Route path="/support" element={<Navigate to="/reviews" replace />} />
+        <Route path="/contact" element={<Navigate to="/reviews" replace />} />
         <Route path="*" element={<PageTransition><NotFoundPage /></PageTransition>} />
       </Routes>
     </AnimatePresence>

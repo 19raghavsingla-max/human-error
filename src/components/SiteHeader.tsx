@@ -2,16 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { AnimatePresence, motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
-import { IS_PRIVATE_PREVIEW, PUBLICATION_MODE } from '../lib/catalog';
 import { TRANSITION_DRAWER, EASE_EDITORIAL } from '../lib/motion';
 
 const NAV_ITEMS = [
-  { to: '/about', label: 'The Book' },
-  { to: '/read', label: 'Explore' },
-  { to: '/author', label: 'About' },
-  { to: '/references', label: 'References' },
-  { to: '/support', label: 'Support' },
-  { to: '/contact', label: 'Contact' },
+  { to: '/', label: 'Home', end: true },
+  { to: '/about', label: 'The Book', end: false },
+  { to: '/read', label: 'Explore', end: false },
+  { to: '/author', label: 'About', end: false },
+  { to: '/references', label: 'References', end: false },
+  { to: '/reviews', label: 'Reviews', end: false },
 ] as const;
 
 export function SiteHeader() {
@@ -57,29 +56,12 @@ export function SiteHeader() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[var(--container-max)] items-center justify-between px-5 sm:px-8">
-        <div className="flex items-center gap-3 min-w-0">
-          <Link
-            to="/"
-            className="font-display text-xl tracking-[0.18em] text-[var(--text-heading)] whitespace-nowrap uppercase press-subtle"
-          >
-            <span translate="no">Human Error</span>
-          </Link>
-          {IS_PRIVATE_PREVIEW ? (
-            <span
-              className="hidden lg:inline-block whitespace-nowrap border-l border-[var(--border-strong)] pl-3 font-ui text-[10px] tracking-[0.16em] uppercase text-[var(--accent-brass)]"
-              title="Private preview mode — unpublished manuscript text is excluded."
-            >
-              Private Preview
-            </span>
-          ) : PUBLICATION_MODE === 'PUBLIC_EXCERPTS' ? (
-            <span
-              className="hidden lg:inline-block whitespace-nowrap border-l border-[var(--border-strong)] pl-3 font-ui text-[10px] tracking-[0.16em] uppercase text-[var(--accent-teal-text)]"
-              title="Public Excerpts Edition — Chapters 1–3 open; remaining chapters withheld pending author approval."
-            >
-              Public Excerpts
-            </span>
-          ) : null}
-        </div>
+        <Link
+          to="/"
+          className="font-display text-xl tracking-[0.18em] text-[var(--text-heading)] whitespace-nowrap uppercase press-subtle"
+        >
+          <span translate="no">Human Error</span>
+        </Link>
 
         {/* Desktop navigation with unified animated active indicator */}
         <nav aria-label="Primary" className="hidden md:flex items-center gap-5 lg:gap-7 shrink-0">
@@ -87,6 +69,7 @@ export function SiteHeader() {
             <NavLink
               key={item.to}
               to={item.to}
+              end={item.end}
               className={({ isActive }) =>
                 `relative whitespace-nowrap font-ui text-[13px] tracking-[0.06em] transition-colors duration-200 py-1.5 ${
                   isActive
@@ -173,39 +156,19 @@ export function SiteHeader() {
                 </button>
               </div>
 
-              {IS_PRIVATE_PREVIEW ? (
-                <p className="mt-4 font-ui text-[11px] tracking-[0.14em] uppercase text-[var(--accent-brass)]">
-                  Private Preview · Manuscript Protected
-                </p>
-              ) : PUBLICATION_MODE === 'PUBLIC_EXCERPTS' ? (
-                <p className="mt-4 font-ui text-[11px] tracking-[0.14em] uppercase text-[var(--accent-teal-text)]">
-                  Public Excerpts · Chapters 1–3 Open
-                </p>
-              ) : null}
-
               <nav aria-label="Mobile" className="mt-6 flex flex-col gap-1">
-                <NavLink
-                  to="/"
-                  end
-                  className={({ isActive }) =>
-                    `min-h-[48px] flex items-center border-b border-[var(--border-subtle)]/60 font-display text-2xl tracking-[0.04em] ${
-                      isActive ? 'text-[var(--accent-crimson-text)]' : 'text-[var(--text-primary)]'
-                    }`
-                  }
-                >
-                  Home
-                </NavLink>
                 {NAV_ITEMS.map((item) => (
                   <NavLink
                     key={item.to}
                     to={item.to}
+                    end={item.end}
                     className={({ isActive }) =>
                       `min-h-[48px] flex items-center border-b border-[var(--border-subtle)]/60 font-display text-2xl tracking-[0.04em] ${
                         isActive ? 'text-[var(--accent-crimson-text)]' : 'text-[var(--text-primary)]'
                       }`
                     }
                   >
-                    {item.label}
+                    {item.label === 'Reviews' ? 'Reader Reviews' : item.label}
                   </NavLink>
                 ))}
               </nav>

@@ -6,16 +6,12 @@ import coverFront from '../assets/cover-front.webp';
 import coverFrontSm from '../assets/cover-front-sm.webp';
 import {
   BOOK_CATALOG,
-  IS_PRIVATE_PREVIEW,
-  PUBLICATION_MODE,
   formatRomanPart,
   getChapterContent,
   getChapterMeta,
   getPartAccentVar,
-  isChapterAvailable,
   setDocumentTitle,
 } from '../lib/catalog';
-import { useReader } from '../context/ReaderContext';
 import { HeroVisual } from '../components/HeroVisual';
 import { Reveal } from '../components/Reveal';
 import { NewsletterForm } from '../components/NewsletterForm';
@@ -28,10 +24,6 @@ const EXCERPT_SELECTIONS = [
 ] as const;
 
 export function HomePage() {
-  const { progress } = useReader();
-  const hasSavedProgress = progress.updatedAt !== '' && progress.lastChapter >= 1;
-  const firstExcerptOpen = isChapterAvailable(1);
-
   const selectedPassages = EXCERPT_SELECTIONS.map(({ chapter, paragraphCount }) => {
     const meta = getChapterMeta(chapter);
     const body = getChapterContent(chapter);
@@ -45,107 +37,95 @@ export function HomePage() {
   useEffect(() => {
     setDocumentTitle(
       'HUMAN ERROR — Philosophical Nonfiction by Raghav Singla',
-      'A philosophical exploration of the realities we construct and the truths we avoid. Six parts and 115 chapters by Raghav Singla.',
+      'Read all six parts and 115 chapters of HUMAN ERROR by Raghav Singla free online. A philosophical exploration of the realities we construct and the truths we avoid.',
+      { robotsIndexable: true },
     );
   }, []);
 
   return (
     <div className="relative overflow-x-clip">
-      {/* 1. Cinematic 3D Opening Hero — The Fractured Reality */}
+      {/* 1. Vertical, Overlapping Cinematic Hero with Full-Width 3D Scene Underneath */}
       <section
         aria-labelledby="hero-title"
-        className="relative border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
+        className="relative flex min-h-[min(92svh,820px)] flex-col items-center justify-between overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
       >
-        <div className="relative mx-auto grid max-w-[var(--container-max)] grid-cols-1 items-center gap-10 px-5 py-12 sm:px-8 md:py-16 lg:grid-cols-12 lg:gap-12 lg:py-20">
-          {/* Editorial typography column */}
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            animate="visible"
-            className="lg:col-span-6 space-y-6"
-          >
-            <motion.p
-              variants={heroLineVariants}
-              className="font-ui text-xs tracking-[0.22em] uppercase text-[var(--accent-brass)]"
-            >
-              {BOOK_CATALOG.subtitle} · {BOOK_CATALOG.totalParts} Parts ·{' '}
-              {BOOK_CATALOG.totalChapters} Chapters
-            </motion.p>
-
-            <div className="space-y-2">
-              <motion.h1
-                id="hero-title"
-                variants={heroLineVariants}
-                className="font-display text-6xl sm:text-7xl lg:text-[5.5rem] font-normal leading-[0.9] tracking-[0.06em] uppercase text-[var(--text-heading)]"
-                translate="no"
-              >
-                <span className="block">Human</span>
-                <span className="block">Error</span>
-              </motion.h1>
-              <motion.p
-                variants={heroLineVariants}
-                className="font-display text-2xl sm:text-3xl tracking-[0.04em] text-[var(--text-secondary)] pt-1"
-              >
-                Author: {BOOK_CATALOG.author}
-              </motion.p>
-            </div>
-
-            <motion.p
-              variants={heroLineVariants}
-              className="max-w-[48ch] border-l border-[var(--accent-crimson)] pl-5 font-reading text-lg sm:text-[1.24rem] italic leading-[1.64] text-[var(--text-primary)]"
-            >
-              A philosophical exploration of the realities we construct and the truths we avoid.
-            </motion.p>
-
-            <motion.div
-              variants={heroLineVariants}
-              className="flex flex-wrap items-center gap-x-7 gap-y-4 pt-2"
-            >
-              <Link
-                to={
-                  hasSavedProgress
-                    ? `/read/${progress.lastChapter}`
-                    : firstExcerptOpen
-                      ? '/read/1'
-                      : '/read'
-                }
-                className="inline-flex min-h-[50px] items-center gap-3 rounded-[var(--radius-sm)] bg-[var(--he-ivory-200)] px-7 font-ui text-xs font-medium tracking-[0.14em] uppercase text-[var(--he-obsidian-950)] hover:bg-[var(--he-ivory-100)] transition-colors press-subtle"
-              >
-                <BookOpen className="h-4 w-4" aria-hidden="true" />
-                <span>
-                  {hasSavedProgress
-                    ? `Resume Chapter ${progress.lastChapter}`
-                    : 'Read the Book'}
-                </span>
-              </Link>
-
-              <Link
-                to="/about"
-                className="inline-flex min-h-[50px] items-center gap-2 font-ui text-xs tracking-[0.14em] uppercase text-[var(--text-secondary)] hover:text-[var(--text-heading)] transition-colors"
-              >
-                <span>Explore the Ideas</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            </motion.div>
-
-            {IS_PRIVATE_PREVIEW ? (
-              <p className="max-w-[52ch] font-ui text-xs leading-relaxed text-[var(--accent-brass)]/90">
-                Publication mode: {PUBLICATION_MODE.replace('_', ' ')} — chapter prose is excluded
-                pending author approval.
-              </p>
-            ) : PUBLICATION_MODE === 'PUBLIC_EXCERPTS' ? (
-              <p className="max-w-[52ch] font-ui text-xs leading-relaxed text-[var(--accent-teal-text)]">
-                Public Excerpts Edition — Chapters 1–3 are open to read freely; Chapters 4–115
-                remain withheld pending author approval.
-              </p>
-            ) : null}
-          </motion.div>
-
-          {/* Immersive 3D Sculpture / Approved Cover Fallback */}
-          <div className="lg:col-span-6">
-            <HeroVisual editionLabel={BOOK_CATALOG.edition} />
-          </div>
+        {/* Full-width 3D sculpture occupying the lower hero and overlapping behind text */}
+        <div className="absolute inset-x-0 bottom-0 top-[10%] sm:top-[12%] z-0 w-full">
+          <HeroVisual editionLabel={BOOK_CATALOG.edition} />
         </div>
+
+        {/* Restrained readability scrim so floating typography stays crisp over the 3D field */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-10"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(10,11,13,0.92) 0%, rgba(10,11,13,0.68) 38%, rgba(10,11,13,0.18) 68%, rgba(10,11,13,0.52) 100%)',
+          }}
+        />
+
+        {/* Vertically centered editorial lockup floating cleanly above the 3D scene */}
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          animate="visible"
+          className="relative z-20 mx-auto flex w-full max-w-[54rem] flex-col items-center px-5 pt-14 pb-8 text-center sm:px-8 sm:pt-20 md:pt-24"
+        >
+          <motion.p
+            variants={heroLineVariants}
+            className="font-ui text-[11px] sm:text-xs tracking-[0.24em] uppercase text-[var(--accent-brass)]"
+          >
+            {BOOK_CATALOG.subtitle} · {BOOK_CATALOG.totalParts} Parts ·{' '}
+            {BOOK_CATALOG.totalChapters} Chapters
+          </motion.p>
+
+          <motion.h1
+            id="hero-title"
+            variants={heroLineVariants}
+            className="mt-4 font-display text-6xl sm:text-8xl lg:text-[6.8rem] font-normal leading-[0.88] tracking-[0.08em] uppercase text-[var(--text-heading)] drop-shadow-[0_6px_30px_rgba(0,0,0,0.85)]"
+            translate="no"
+          >
+            {BOOK_CATALOG.title}
+          </motion.h1>
+
+          <motion.p
+            variants={heroLineVariants}
+            className="mt-4 font-display text-2xl sm:text-3xl tracking-[0.06em] text-[var(--text-secondary)] drop-shadow-[0_2px_18px_rgba(0,0,0,0.9)]"
+          >
+            {BOOK_CATALOG.author}
+          </motion.p>
+
+          <motion.p
+            variants={heroLineVariants}
+            className="mt-5 max-w-[50ch] font-reading text-lg sm:text-[1.26rem] leading-[1.64] text-[var(--text-primary)] drop-shadow-[0_2px_20px_rgba(0,0,0,0.92)]"
+          >
+            A philosophical exploration of the realities we construct and the truths we avoid.
+          </motion.p>
+
+          <motion.div
+            variants={heroLineVariants}
+            className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-4"
+          >
+            <Link
+              to="/read/1"
+              className="inline-flex min-h-[50px] items-center gap-3 rounded-[var(--radius-sm)] bg-[var(--he-ivory-200)] px-7 font-ui text-xs font-medium tracking-[0.14em] uppercase text-[var(--he-obsidian-950)] hover:bg-[var(--he-ivory-100)] transition-colors press-subtle shadow-[0_12px_36px_rgba(0,0,0,0.5)]"
+            >
+              <BookOpen className="h-4 w-4" aria-hidden="true" />
+              <span>Read the Book</span>
+            </Link>
+
+            <Link
+              to="/about"
+              className="inline-flex min-h-[50px] items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-canvas)]/55 px-6 font-ui text-xs tracking-[0.14em] uppercase text-[var(--text-primary)] hover:border-[var(--accent-brass)] hover:text-[var(--text-heading)] transition-colors"
+            >
+              <span>Explore the Ideas</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </motion.div>
+        </motion.div>
+
+        {/* Unobstructed lower vertical window letting the 3D Fractured Reality shine */}
+        <div aria-hidden="true" className="pointer-events-none relative z-10 h-[250px] sm:h-[300px] lg:h-[320px] w-full shrink-0" />
       </section>
 
       {/* 2. Philosophical Introduction & Approved Cover Artwork */}
@@ -206,7 +186,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3. Six-Part Structure */}
+      {/* 3. Six-Part Book Structure */}
       <section
         aria-labelledby="parts-heading"
         className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/45"
@@ -281,7 +261,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. Selected Passages (verbatim from approved PUBLIC_EXCERPTS only) */}
+      {/* 4. Selected Passages (verbatim from the manuscript) */}
       {selectedPassages.length > 0 && (
         <section
           aria-labelledby="passages-heading"
@@ -301,9 +281,12 @@ export function HomePage() {
                     From the Opening Chapters
                   </h2>
                 </div>
-                <p className="font-ui text-[11px] tracking-[0.14em] uppercase text-[var(--text-muted)]">
-                  Approved Public Excerpts · Ch. 1–3
-                </p>
+                <Link
+                  to="/read"
+                  className="font-ui text-[11px] tracking-[0.14em] uppercase text-[var(--text-muted)] hover:text-[var(--text-heading)] transition-colors"
+                >
+                  Free Complete Edition · 115 Chapters
+                </Link>
               </div>
             </Reveal>
 
@@ -337,7 +320,7 @@ export function HomePage() {
         </section>
       )}
 
-      {/* 5. About the Author & Independent Publication */}
+      {/* 5. About the Author & Reader Reviews */}
       <section aria-labelledby="author-section-heading" className="border-b border-[var(--border-subtle)]">
         <div className="mx-auto grid max-w-[var(--container-max)] grid-cols-1 gap-14 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-12">
           <Reveal className="lg:col-span-7 space-y-5">
@@ -364,28 +347,28 @@ export function HomePage() {
 
           <Reveal delayMs={80} className="lg:col-span-5 lg:border-l lg:border-[var(--border-subtle)] lg:pl-12 space-y-5">
             <p className="font-ui text-xs tracking-[0.2em] uppercase text-[var(--accent-teal-text)]">
-              Independent Publication
+              Reader Dialogue
             </p>
             <h2 className="font-display text-3xl font-normal text-[var(--text-heading)]">
-              Free to read, optionally supported.
+              Share your reading.
             </h2>
             <p className="font-reading text-[16px] leading-[1.74] text-[var(--text-secondary)]">
-              <span className="italic" translate="no">HUMAN ERROR</span> is prepared as an open,
-              distraction-free publication without advertising or tracking. Reader contributions,
-              once enabled by the author, remain entirely voluntary.
+              Every interpretation is different. Share what{' '}
+              <span className="italic" translate="no">HUMAN ERROR</span> made you question,
+              reconsider, or see differently—or report a correction in any chapter.
             </p>
             <Link
-              to="/support"
+              to="/reviews"
               className="inline-flex min-h-[44px] items-center gap-2 font-ui text-xs tracking-[0.14em] uppercase text-[var(--accent-teal-text)] hover:text-[var(--text-heading)] transition-colors"
             >
-              <span>Support the edition</span>
+              <span>Reader Reviews</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </Reveal>
         </div>
       </section>
 
-      {/* 6. Final Minimal Reading Invitation & Notices */}
+      {/* 6. Final Minimal Reading Invitation & Optional Notices */}
       <section aria-labelledby="invitation-heading" className="bg-[var(--bg-surface)]/30">
         <div className="mx-auto max-w-[var(--container-max)] px-5 py-20 sm:px-8 md:py-28">
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-start">
@@ -401,22 +384,22 @@ export function HomePage() {
               </h2>
               <div className="flex flex-wrap gap-5 pt-2">
                 <Link
-                  to={firstExcerptOpen ? '/read/1' : '/read'}
+                  to="/read/1"
                   className="inline-flex min-h-[50px] items-center gap-3 rounded-[var(--radius-sm)] bg-[var(--he-ivory-200)] px-7 font-ui text-xs font-medium tracking-[0.14em] uppercase text-[var(--he-obsidian-950)] hover:bg-[var(--he-ivory-100)] transition-colors press-subtle"
                 >
                   <BookOpen className="h-4 w-4" aria-hidden="true" />
-                  <span>{firstExcerptOpen ? 'Begin Chapter 1' : 'Explore Contents'}</span>
+                  <span>Begin Chapter 1</span>
                 </Link>
               </div>
             </Reveal>
 
             <Reveal delayMs={80} className="lg:col-span-6 space-y-4">
               <p className="font-ui text-xs tracking-[0.2em] uppercase text-[var(--accent-brass)]">
-                Publication Notices
+                Edition Updates
               </p>
               <p className="font-reading text-[16px] leading-[1.7] text-[var(--text-secondary)] max-w-[44ch]">
-                Receive infrequent notes when additional chapters or the full edition open to
-                readers.
+                The complete book is free to read here permanently. Leave an address only if you
+                want occasional notes on future revisions.
               </p>
               <NewsletterForm />
             </Reveal>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { BOOK_CATALOG, IS_PRIVATE_PREVIEW, PUBLICATION_MODE } from '../lib/catalog';
+import { BOOK_CATALOG } from '../lib/catalog';
 
 export function SiteFooter() {
   return (
@@ -11,18 +11,9 @@ export function SiteFooter() {
               {BOOK_CATALOG.title}
             </p>
             <p className="font-reading text-[15px] leading-relaxed text-[var(--text-secondary)] max-w-sm">
-              {BOOK_CATALOG.subtitle} by {BOOK_CATALOG.author}. Six parts, {BOOK_CATALOG.totalChapters}{' '}
-              chapters. {BOOK_CATALOG.edition}.
+              {BOOK_CATALOG.subtitle} by {BOOK_CATALOG.author}. Six parts,{' '}
+              {BOOK_CATALOG.totalChapters} chapters — freely readable online.
             </p>
-            {IS_PRIVATE_PREVIEW ? (
-              <p className="font-ui text-[11px] tracking-[0.12em] uppercase text-[var(--accent-brass)] pt-1">
-                Mode: {PUBLICATION_MODE.replace('_', ' ')} — Search indexing disabled
-              </p>
-            ) : PUBLICATION_MODE === 'PUBLIC_EXCERPTS' ? (
-              <p className="font-ui text-[11px] tracking-[0.12em] uppercase text-[var(--accent-teal-text)] pt-1">
-                Public Excerpts Edition — Chapters 1–3 open; full manuscript pending approval
-              </p>
-            ) : null}
           </div>
 
           <div className="md:col-span-3 space-y-3">
@@ -32,7 +23,7 @@ export function SiteFooter() {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link to="/read" className="text-[var(--text-secondary)] hover:text-[var(--text-heading)] transition-colors">
-                  Contents &amp; Reader
+                  All 115 Chapters
                 </Link>
               </li>
               <li>
@@ -64,13 +55,8 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link to="/support" className="text-[var(--text-secondary)] hover:text-[var(--text-heading)] transition-colors">
-                  Support the Independent Edition
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="text-[var(--text-secondary)] hover:text-[var(--text-heading)] transition-colors">
-                  Contact &amp; Corrections
+                <Link to="/reviews" className="text-[var(--text-secondary)] hover:text-[var(--text-heading)] transition-colors">
+                  Reader Reviews
                 </Link>
               </li>
             </ul>

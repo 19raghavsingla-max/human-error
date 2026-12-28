@@ -40,6 +40,10 @@ interface HeroVisualProps {
   editionLabel: string;
 }
 
+/**
+ * Full-width 3D hero background stage (no captions, labels, or decorative text beneath).
+ * Gracefully degrades to the approved cover artwork on reduced motion / no WebGL.
+ */
 export function HeroVisual({ editionLabel }: HeroVisualProps) {
   const [canRender3D, setCanRender3D] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -65,14 +69,13 @@ export function HeroVisual({ editionLabel }: HeroVisualProps) {
   }
 
   return (
-    <div className="relative h-[420px] sm:h-[500px] lg:h-[560px] w-full">
-      {/* Subtle atmospheric glow anchoring sculpture to obsidian canvas */}
+    <div className="relative h-full w-full">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-full opacity-25 blur-3xl"
+        className="pointer-events-none absolute inset-0 opacity-28 blur-3xl"
         style={{
           background:
-            'radial-gradient(circle at 30% 48%, var(--accent-teal), transparent 56%), radial-gradient(circle at 72% 44%, var(--accent-crimson), transparent 56%)',
+            'radial-gradient(circle at 36% 58%, var(--accent-teal), transparent 52%), radial-gradient(circle at 64% 52%, var(--accent-crimson), transparent 52%)',
         }}
       />
 
@@ -82,30 +85,19 @@ export function HeroVisual({ editionLabel }: HeroVisualProps) {
         </Suspense>
       </SceneErrorBoundary>
 
-      <div className="absolute bottom-3 left-0 right-0 flex items-center justify-between px-2 pointer-events-none">
-        <span className="font-ui text-[10px] tracking-[0.18em] uppercase text-[var(--text-muted)]">
-          The Fractured Reality · Interactive Study
-        </span>
-        <button
-          type="button"
-          onClick={() => setPaused((p) => !p)}
-          aria-pressed={paused}
-          aria-label={paused ? 'Resume 3D scene motion' : 'Pause 3D scene motion'}
-          className="pointer-events-auto inline-flex min-h-[34px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 px-2.5 font-ui text-[10px] tracking-[0.12em] uppercase text-[var(--text-secondary)] hover:border-[var(--accent-brass)] hover:text-[var(--text-heading)] transition-colors"
-        >
-          {paused ? (
-            <>
-              <Play className="h-3 w-3" aria-hidden="true" />
-              <span>Play</span>
-            </>
-          ) : (
-            <>
-              <Pause className="h-3 w-3" aria-hidden="true" />
-              <span>Pause</span>
-            </>
-          )}
-        </button>
-      </div>
+      <button
+        type="button"
+        onClick={() => setPaused((p) => !p)}
+        aria-pressed={paused}
+        aria-label={paused ? 'Resume 3D scene motion' : 'Pause 3D scene motion'}
+        className="absolute bottom-4 right-5 z-20 inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-subtle)] bg-[var(--bg-canvas)]/80 px-2.5 text-[var(--text-secondary)] hover:border-[var(--accent-brass)] hover:text-[var(--text-heading)] transition-colors"
+      >
+        {paused ? (
+          <Play className="h-3.5 w-3.5" aria-hidden="true" />
+        ) : (
+          <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+        )}
+      </button>
     </div>
   );
 }

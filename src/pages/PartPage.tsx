@@ -1,13 +1,12 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router';
-import { ArrowLeft, ArrowRight, Lock } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import {
   BOOK_CATALOG,
   formatRomanPart,
   getChaptersForPart,
   getPartAccentVar,
   getPartByNumber,
-  isChapterAvailable,
   setDocumentTitle,
 } from '../lib/catalog';
 import { AstrolabeMotif } from '../components/AstrolabeMotif';
@@ -80,9 +79,7 @@ export function PartPage() {
         <section aria-label={`Chapters in Part ${formatRomanPart(part.number)}`} className="py-12">
           <Reveal>
           <ol className="divide-y divide-[var(--border-subtle)]/75">
-            {chapters.map((chapter) => {
-              const available = isChapterAvailable(chapter.number);
-              return (
+            {chapters.map((chapter) => (
                 <li key={chapter.number}>
                   <Link
                     to={`/read/${chapter.number}`}
@@ -95,14 +92,12 @@ export function PartPage() {
                       {chapter.title}
                     </span>
                     <span className="flex items-center gap-3 font-ui text-[11px] tracking-[0.1em] uppercase text-[var(--text-muted)] tabular-nums">
-                      {!available && <Lock className="h-3 w-3" aria-label="Preview restricted" />}
                       <span className="hidden sm:inline">{chapter.readingMinutes} min</span>
                       <span className="w-12 text-right">p.&nbsp;{chapter.pageStart}</span>
                     </span>
                   </Link>
                 </li>
-              );
-            })}
+            ))}
           </ol>
           </Reveal>
         </section>

@@ -93,10 +93,10 @@ export function ReferencesPage() {
           If you notice an inaccurate citation, broken DOI, or typographical error in a reference
           entry, please submit a note through the{' '}
           <Link
-            to="/contact?category=correction"
+            to="/reviews"
             className="text-[var(--accent-brass)] underline underline-offset-4 hover:text-[var(--text-heading)]"
           >
-            Correction Report form
+            Reader Reviews page
           </Link>
           .
         </p>

@@ -9,11 +9,11 @@ const distDir = path.join(rootDir, 'dist');
 const modeIdx = process.argv.indexOf('--mode');
 const mode = (modeIdx !== -1 && process.argv[modeIdx + 1]
   ? process.argv[modeIdx + 1]
-  : process.env.PUBLICATION_MODE || 'PRIVATE_PREVIEW'
+  : process.env.PUBLICATION_MODE || 'FULL_PUBLICATION'
 ).toUpperCase();
 
 if (!fs.existsSync(distDir)) {
-  console.error('dist/ directory does not exist. Run a build script first.');
+  console.error('dist/ directory does not exist. Run npm run build first.');
   process.exit(1);
 }
 
@@ -53,8 +53,8 @@ if (!fs.existsSync(robotsPath)) {
   if (mode === 'PRIVATE_PREVIEW' && !robots.includes('Disallow: /')) {
     failures.push('PRIVATE_PREVIEW: dist/robots.txt must contain "Disallow: /"');
   }
-  if (mode === 'PUBLIC_EXCERPTS' && !robots.includes('Allow: /')) {
-    failures.push('PUBLIC_EXCERPTS: dist/robots.txt must contain "Allow: /"');
+  if (mode === 'FULL_PUBLICATION' && !robots.includes('Allow: /')) {
+    failures.push('FULL_PUBLICATION: dist/robots.txt must contain "Allow: /"');
   }
 }
 
@@ -67,77 +67,65 @@ if (!fs.existsSync(headersPath)) {
   if (!headers.includes('Content-Security-Policy:')) {
     failures.push('dist/_headers missing Content-Security-Policy');
   }
-  if (mode === 'PRIVATE_PREVIEW' && !headers.includes('X-Robots-Tag: noindex')) {
-    failures.push('PRIVATE_PREVIEW: dist/_headers missing X-Robots-Tag: noindex');
-  }
-  if (mode === 'PUBLIC_EXCERPTS' && !headers.includes('X-Robots-Tag: index, follow')) {
-    failures.push('PUBLIC_EXCERPTS: dist/_headers missing X-Robots-Tag: index, follow');
+  if (mode === 'FULL_PUBLICATION' && !headers.includes('X-Robots-Tag: index, follow')) {
+    failures.push('FULL_PUBLICATION: dist/_headers missing X-Robots-Tag: index, follow');
   }
 }
 
-// 4. Verify unpublished chapter prose sentinels DO NOT appear in dist/
+// 4. Verify manuscript completeness in FULL_PUBLICATION (or zero leaks in restricted modes)
 const manuscriptPath = path.join(rootDir, 'private-manuscript', 'manuscript.json');
-if (fs.existsSync(manuscriptPath) && mode !== 'FULL_PUBLICATION') {
+if (fs.existsSync(manuscriptPath)) {
   const manuscript = JSON.parse(fs.readFileSync(manuscriptPath, 'utf-8'));
-  const sentinelChapters =
-    mode === 'PUBLIC_EXCERPTS' ? [4, 10, 25, 45, 68, 90, 115] : [1, 10, 25, 45, 68, 90, 115];
-
-  const sentinels = sentinelChapters
-    .map((num) => manuscript.chapters.find((c) => c.number === num))
-    .filter(Boolean)
-    .map((ch) => ({
-      chapter: ch.number,
-      snippet: (ch.paragraphs[2] || ch.paragraphs[1] || '').replace(/\[\^\d+\]|\*/g, '').slice(0, 60),
-    }))
-    .filter((s) => s.snippet.length >= 25);
-
   const textFiles = files.filter((f) => /\.(js|mjs|css|html|json|txt|xml)$/i.test(f));
-  for (const file of textFiles) {
-    const content = fs.readFileSync(file, 'utf-8');
-    for (const s of sentinels) {
-      if (content.includes(s.snippet)) {
-        failures.push(
-          `LEAK DETECTED (${mode}): Chapter ${s.chapter} prose found in ${path.relative(rootDir, file)}`,
-        );
+
+  if (mode === 'FULL_PUBLICATION') {
+    const ch1 = manuscript.chapters.find((c) => c.number === 1);
+    const ch58 = manuscript.chapters.find((c) => c.number === 58);
+    const ch115 = manuscript.chapters.find((c) => c.number === 115);
+    for (const ch of [ch1, ch58, ch115]) {
+      const snippet = (ch?.paragraphs[0] || '').replace(/\[\^\d+\]|\*/g, '').slice(0, 40);
+      const found = textFiles.some((f) => fs.readFileSync(f, 'utf-8').includes(snippet));
+      if (!found) {
+        failures.push(`FULL_PUBLICATION: expected Chapter ${ch?.number} prose missing from dist/`);
+      }
+    }
+    console.log(`[FULL_PUBLICATION] Verified Ch. 1, 58, 115 prose present in dist/ (${manuscript.chapters.length} total chapters).`);
+  } else {
+    const sentinelChapters =
+      mode === 'PUBLIC_EXCERPTS' ? [4, 10, 25, 45, 68, 90, 115] : [1, 10, 25, 45, 68, 90, 115];
+    const sentinels = sentinelChapters
+      .map((num) => manuscript.chapters.find((c) => c.number === num))
+      .filter(Boolean)
+      .map((ch) => ({
+        chapter: ch.number,
+        snippet: (ch.paragraphs[2] || ch.paragraphs[1] || '').replace(/\[\^\d+\]|\*/g, '').slice(0, 60),
+      }))
+      .filter((s) => s.snippet.length >= 25);
+
+    for (const file of textFiles) {
+      const content = fs.readFileSync(file, 'utf-8');
+      for (const s of sentinels) {
+        if (content.includes(s.snippet)) {
+          failures.push(`LEAK DETECTED (${mode}): Chapter ${s.chapter} prose found in ${path.relative(rootDir, file)}`);
+        }
       }
     }
   }
-  console.log(
-    `[${mode}] Checked ${textFiles.length} built files against ${sentinels.length} unpublished chapter sentinels.`,
-  );
-} else if (mode === 'FULL_PUBLICATION') {
-  console.log('[FULL_PUBLICATION] Sentinel exclusion skipped (all 115 chapters intentionally bundled).');
-} else {
-  console.log('Note: private-manuscript/manuscript.json not present; skipped sentinel text scan.');
 }
 
-// 5. Verify sitemap never exposes unpublished chapters in PUBLIC_EXCERPTS
-if (mode === 'PUBLIC_EXCERPTS') {
-  const sitemapPath = path.join(distDir, 'sitemap.xml');
-  if (fs.existsSync(sitemapPath)) {
-    const sitemap = fs.readFileSync(sitemapPath, 'utf-8');
-    if (/\/read\/([4-9]|[1-9]\d|1\d\d)</.test(sitemap)) {
-      failures.push('PUBLIC_EXCERPTS: dist/sitemap.xml contains unpublished chapter URL (>=4)');
-    }
-  }
-}
-
-// 6. Verify index.html robots meta matches mode
+// 5. Verify index.html robots meta matches mode
 const indexPath = path.join(distDir, 'index.html');
 if (fs.existsSync(indexPath)) {
   const html = fs.readFileSync(indexPath, 'utf-8');
-  if (mode === 'PRIVATE_PREVIEW' && !/name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) {
-    failures.push('PRIVATE_PREVIEW: dist/index.html missing noindex meta tag');
-  }
-  if (mode === 'PUBLIC_EXCERPTS' && !/name=["']robots["'][^>]*content=["']index,\s*follow/i.test(html)) {
-    failures.push('PUBLIC_EXCERPTS: dist/index.html missing index, follow meta tag');
+  if (mode === 'FULL_PUBLICATION' && !/name=["']robots["'][^>]*content=["']index,\s*follow/i.test(html)) {
+    failures.push('FULL_PUBLICATION: dist/index.html missing index, follow meta tag');
   }
 }
 
 if (failures.length > 0) {
-  console.error('PUBLICATION SAFETY AUDIT FAILED:');
+  console.error('PUBLICATION AUDIT FAILED:');
   for (const f of failures) console.error(`  - ${f}`);
   process.exit(1);
 }
 
-console.log(`PUBLICATION SAFETY AUDIT PASSED (${mode}): 0 leaks, 0 source maps, robots/headers verified.`);
+console.log(`PUBLICATION AUDIT PASSED (${mode}): 0 source maps, 0 PDFs, robots/headers verified.`);

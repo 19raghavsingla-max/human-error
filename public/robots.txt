@@ -1,7 +1,4 @@
-# HUMAN ERROR — PUBLIC_EXCERPTS
-# Public pages and approved excerpts (Ch. 1–3) are crawlable.
-# Unpublished chapters (Ch. 4–115) are excluded from the bundle and marked non-indexable.
 User-agent: *
 Allow: /
-Disallow: /internal/
-# Set SITE_URL at deployment to emit Sitemap URL
+Disallow: /api/
+# Set SITE_URL at deployment build time to emit Sitemap URL

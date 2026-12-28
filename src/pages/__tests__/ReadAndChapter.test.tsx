@@ -41,7 +41,7 @@ describe('ReadPage and ChapterPage', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       'When the Truth Becomes Difficult to Accept',
     );
-    expect(screen.getByText(/withheld from the public bundle/i)).toBeInTheDocument();
+    expect(screen.queryByText(/withheld from the public bundle/i)).not.toBeInTheDocument();
 
     const bookmarkBtn = screen.getByRole('button', { name: 'Bookmark this chapter' });
     await user.click(bookmarkBtn);

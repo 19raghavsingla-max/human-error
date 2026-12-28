@@ -78,3 +78,22 @@ export interface BookmarkEntry {
   note?: string;
   savedAt: string;
 }
+
+export type ReviewCategory =
+  | 'General Review'
+  | 'Thoughtful Criticism'
+  | 'Favourite Chapter'
+  | 'Correction / Typographical Error'
+  | 'Other';
+
+/** Publicly displayed review — strictly excludes private submitter email addresses. */
+export interface ApprovedReview {
+  id: string;
+  readerName: string;
+  title?: string;
+  rating?: number;
+  category: ReviewCategory;
+  chapter?: number;
+  message: string;
+  approvedAt: string;
+}

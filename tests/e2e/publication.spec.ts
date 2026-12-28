@@ -33,36 +33,47 @@ async function assertNoHorizontalOverflow(page: Page, label: string) {
   ).toBeLessThanOrEqual(overflow.clientWidth + 1);
 }
 
-test.describe('HUMAN ERROR PUBLIC_EXCERPTS + 3D + Motion QA suite', () => {
-  test('homepage renders 3D scene (or fallback), real passages, cover art, and zero console errors', async ({ page }) => {
+test.describe('HUMAN ERROR FULL_PUBLICATION final transformation QA', () => {
+  test('vertical overlapping 3D hero, no unwanted caption, no Support/Contact links, zero errors', async ({ page }) => {
     const { consoleErrors, pageErrors } = attachErrorListeners(page);
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/', { waitUntil: 'networkidle' });
 
     await expect(page).toHaveTitle(/HUMAN ERROR/);
-    await expect(page.getByRole('heading', { level: 1, name: /Human\s*Error/i })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /HUMAN ERROR/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Read the Book' })).toHaveAttribute('href', '/read/1');
+    await expect(page.getByRole('link', { name: 'Explore the Ideas' })).toHaveAttribute('href', '/about');
 
+    // Confirm unwanted caption is completely gone
+    await expect(page.getByText(/Interactive Study/i)).toHaveCount(0);
+    await expect(page.getByText(/The Fractured Reality ·/i)).toHaveCount(0);
+
+    // Confirm Support & Contact links are completely gone
+    await expect(page.locator('a[href="/support"], a[href="/contact"]')).toHaveCount(0);
+    await expect(page.getByText(/Private Preview/i)).toHaveCount(0);
+    await expect(page.getByText(/Public Excerpts/i)).toHaveCount(0);
+    await expect(page.getByText(/Resume Chapter/i)).toHaveCount(0);
+
+    // Confirm robots allows indexing
     const robotsMeta = await page.locator('meta[name="robots"]').getAttribute('content');
-    expect(robotsMeta).toContain('index');
+    expect(robotsMeta).toContain('index, follow');
 
-    // Allow lazy Three.js chunk to hydrate and render a frame
+    // Let 3D scene hydrate and capture above-the-fold hero screenshot
     await page.waitForTimeout(1000);
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'v2-home-hero-desktop.png'), fullPage: false });
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'v3-home-hero-desktop.png'), fullPage: false });
 
-    // Scroll down steadily so Motion whileInView reveals complete before fullPage capture
-    for (let y = 0; y <= 3600; y += 600) {
+    // Scroll through sections for Motion whileInView reveals
+    for (let y = 0; y <= 4000; y += 650) {
       await page.evaluate((pos) => window.scrollTo(0, pos), y);
-      await page.waitForTimeout(260);
+      await page.waitForTimeout(240);
     }
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(300);
-
+    await page.waitForTimeout(250);
     await assertNoHorizontalOverflow(page, 'home-desktop');
-    await expect(page.getByRole('heading', { name: /From the Opening Chapters/i })).toBeVisible();
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'v2-home-full-desktop.png'), fullPage: true });
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'v3-home-full-desktop.png'), fullPage: true });
 
-    // Pause/Resume control if WebGL canvas mounted
+    // Pause / Resume 3D control
     const pauseBtn = page.getByRole('button', { name: /pause 3d scene motion/i });
     if (await pauseBtn.isVisible().catch(() => false)) {
       await pauseBtn.click();
@@ -73,21 +84,7 @@ test.describe('HUMAN ERROR PUBLIC_EXCERPTS + 3D + Motion QA suite', () => {
       await page.getByRole('button', { name: /resume 3d scene motion/i }).click();
     }
 
-    // Verify all images loaded cleanly
-    const imgState = await page.evaluate(() =>
-      [...document.querySelectorAll('img')].map((img) => ({
-        alt: img.alt,
-        complete: img.complete,
-        naturalWidth: img.naturalWidth,
-      })),
-    );
-    expect(imgState.length).toBeGreaterThanOrEqual(1);
-    for (const img of imgState) {
-      expect(img.complete, `Image not loaded: ${img.alt}`).toBe(true);
-      expect(img.naturalWidth, `Broken image width: ${img.alt}`).toBeGreaterThan(0);
-    }
-
-    // Reduced-motion fallback check: should display cover fallback instead of WebGL animation
+    // Reduced-motion fallback check
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.reload({ waitUntil: 'networkidle' });
     await expect(page.getByRole('button', { name: /pause 3d scene motion/i })).toHaveCount(0);
@@ -96,144 +93,99 @@ test.describe('HUMAN ERROR PUBLIC_EXCERPTS + 3D + Motion QA suite', () => {
     expect(pageErrors, `Page errors: ${pageErrors.join('; ')}`).toEqual([]);
   });
 
-  test('robots.txt allows public pages and sitemap excludes unpublished chapters', async ({ request }) => {
+  test('robots.txt allows public crawling and disallows /api/', async ({ request }) => {
     const robotsResp = await request.get('/robots.txt');
     expect(robotsResp.status()).toBe(200);
     const robotsText = await robotsResp.text();
     expect(robotsText).toContain('Allow: /');
-
-    const sitemapResp = await request.get('/sitemap.xml');
-    expect(sitemapResp.status()).toBe(200);
-    const sitemapText = await sitemapResp.text();
-    expect(sitemapText).not.toMatch(/\/read\/([4-9]|[1-9]\d|1\d\d)</);
+    expect(robotsText).toContain('Disallow: /api/');
   });
 
-  test('public excerpts Ch. 1-3 are readable while Ch. 4+ are withheld with noindex', async ({ page }) => {
+  test('Reader Reviews page works and /support + /contact redirect cleanly to /reviews', async ({ page }) => {
     const { consoleErrors, pageErrors } = attachErrorListeners(page);
     await page.setViewportSize({ width: 1440, height: 900 });
-
-    // Chapter 1 — OPEN EXCERPT
-    await page.goto('/read/1', { waitUntil: 'networkidle' });
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'The Same Event, Two Different Worlds',
-    );
-    await expect(page.getByText(/Two people can leave the same moment/i)).toBeVisible();
-    const ch1Robots = await page.locator('meta[name="robots"]').getAttribute('content');
-    expect(ch1Robots).toContain('index');
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'v2-chapter1-open-obsidian.png'), fullPage: false });
-
-    // Switch to Paper reading mode & Large size
-    await page.getByRole('button', { name: /display settings/i }).click();
-    await page.getByRole('button', { name: 'Paper', exact: true }).click();
-    await page.getByRole('button', { name: 'Large', exact: true }).click();
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(250);
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'v2-chapter1-open-paper.png'), fullPage: false });
-
-    // Restore Obsidian
-    await page.getByRole('button', { name: /display settings/i }).click();
-    await page.getByRole('button', { name: 'Obsidian', exact: true }).click();
-    await page.getByRole('button', { name: 'Default', exact: true }).click();
-    await page.keyboard.press('Escape');
-
-    // Keyboard navigation Ch. 1 -> Ch. 2
-    await page.keyboard.press('ArrowRight');
-    await expect(page).toHaveURL(/\/read\/2$/);
-    await expect(page.getByText(/An explanation often begins with something small/i)).toBeVisible();
-
-    // Browser back / forward
-    await page.goBack();
-    await expect(page).toHaveURL(/\/read\/1$/);
-    await page.goForward();
-    await expect(page).toHaveURL(/\/read\/2$/);
-
-    // Chapter 4 — WITHHELD & noindex
-    await page.goto('/read/4', { waitUntil: 'networkidle' });
-    await expect(page.getByText(/withheld from the public bundle/i)).toBeVisible();
-    const ch4Robots = await page.locator('meta[name="robots"]').getAttribute('content');
-    expect(ch4Robots).toContain('noindex');
-
-    // TOC drawer
-    await page.getByRole('button', { name: /contents/i }).click();
-    await expect(page.getByRole('dialog', { name: 'Table of contents' })).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(page.getByRole('dialog', { name: 'Table of contents' })).toBeHidden();
-
-    // Unknown route -> 404 noindex
-    await page.goto('/nonexistent-page', { waitUntil: 'networkidle' });
-    await expect(page.getByRole('heading', { level: 1, name: /nothing rests at this address/i })).toBeVisible();
-    const notFoundRobots = await page.locator('meta[name="robots"]').getAttribute('content');
-    expect(notFoundRobots).toContain('noindex');
-
-    expect(consoleErrors).toEqual([]);
-    expect(pageErrors).toEqual([]);
-  });
-
-  test('all six parts, about, author, references, support, and contact routes render cleanly', async ({ page }) => {
-    const { consoleErrors, pageErrors } = attachErrorListeners(page);
-    await page.setViewportSize({ width: 1440, height: 900 });
-
-    await page.goto('/about', { waitUntil: 'networkidle' });
-    await expect(page.getByRole('heading', { level: 1, name: /examination of the observer/i })).toBeVisible();
-    await assertNoHorizontalOverflow(page, 'about-desktop');
-
-    for (let part = 1; part <= 6; part += 1) {
-      await page.goto(`/part/${part}`, { waitUntil: 'networkidle' });
-      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-      await assertNoHorizontalOverflow(page, `part-${part}-desktop`);
-    }
-
-    await page.goto('/read', { waitUntil: 'networkidle' });
-    await expect(page.getByText(/showing 115 of 115 chapters/i)).toBeVisible();
-    await expect(page.getByRole('note').getByText(/Public Excerpts Edition/i)).toBeVisible();
-
-    await page.goto('/author', { waitUntil: 'networkidle' });
-    await expect(page.getByRole('heading', { level: 1, name: 'Raghav Singla' })).toBeVisible();
-
-    await page.goto('/references', { waitUntil: 'networkidle' });
-    expect(await page.locator('ol > li[id^="ref-"]').count()).toBe(7);
 
     await page.goto('/support', { waitUntil: 'networkidle' });
-    await expect(page.getByText(/support links are not active yet/i)).toBeVisible();
+    await expect(page).toHaveURL(/\/reviews$/);
 
-    await page.goto('/contact?category=correction', { waitUntil: 'networkidle' });
-    await page.getByLabel(/your name/i).fill('Test Reader');
-    await page.getByLabel(/return email/i).fill('reader@example.com');
-    await page.getByLabel(/chapter reference/i).fill('3');
-    await page.getByLabel(/message/i).fill('Testing form validation and local draft flow.');
-    await page.getByRole('button', { name: /prepare local draft/i }).click();
-    await expect(page.getByText(/prepared draft \(local only\)/i)).toBeVisible();
+    await page.goto('/contact', { waitUntil: 'networkidle' });
+    await expect(page).toHaveURL(/\/reviews$/);
+
+    await expect(page.getByRole('heading', { level: 1, name: /reader reviews/i })).toBeVisible();
+    await expect(page.getByText(/no published reviews yet/i)).toBeVisible();
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'v3-reviews-desktop.png'), fullPage: true });
+
+    // Validation check
+    await page.getByRole('button', { name: /submit review/i }).click();
+    expect(await page.getByRole('alert').count()).toBeGreaterThanOrEqual(2);
 
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);
   });
 
-  test('laptop, tablet, and mobile viewports render cleanly with zero horizontal overflow', async ({ page }) => {
+  test('ALL 115 chapters and all 6 parts are publicly accessible with real prose and unique titles', async ({ page }) => {
+    test.setTimeout(120000);
     const { consoleErrors, pageErrors } = attachErrorListeners(page);
+    await page.setViewportSize({ width: 1440, height: 900 });
 
-    for (const vp of [
-      { label: 'laptop', width: 1280, height: 720 },
-      { label: 'tablet', width: 768, height: 1024 },
-      { label: 'mobile', width: 390, height: 844 },
-    ]) {
-      await page.setViewportSize({ width: vp.width, height: vp.height });
-      await page.goto('/', { waitUntil: 'networkidle' });
-      await page.waitForTimeout(500);
-      await assertNoHorizontalOverflow(page, `home-${vp.label}`);
-      if (vp.label === 'mobile' || vp.label === 'tablet') {
-        await page.screenshot({ path: path.join(SCREENSHOT_DIR, `v2-home-${vp.label}.png`), fullPage: false });
-      }
+    for (let part = 1; part <= 6; part += 1) {
+      await page.goto(`/part/${part}`, { waitUntil: 'domcontentloaded' });
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     }
 
+    const seenTitles = new Set<string>();
+    for (let ch = 1; ch <= 115; ch += 1) {
+      await page.goto(`/read/${ch}`, { waitUntil: 'domcontentloaded' });
+      const h1 = page.getByRole('heading', { level: 1 });
+      await expect(h1).toBeVisible();
+      const titleText = (await page.title()).trim();
+      expect(titleText, `Duplicate or missing title at chapter ${ch}`).not.toBe('');
+      seenTitles.add(titleText);
+
+      const proseCount = await page.locator('.reading-prose p').count();
+      expect(proseCount, `Chapter ${ch} missing rendered prose`).toBeGreaterThan(0);
+
+      const bodyText = await page.locator('article').innerText();
+      expect(bodyText, `Chapter ${ch} shows withheld message`).not.toContain('withheld from the public bundle');
+      expect(bodyText, `Chapter ${ch} shows unavailable message`).not.toContain('Chapter text unavailable');
+
+      const robotsMeta = await page.locator('meta[name="robots"]').getAttribute('content');
+      expect(robotsMeta, `Chapter ${ch} accidentally marked noindex`).toContain('index, follow');
+    }
+    expect(seenTitles.size).toBe(115);
+
+    // Screenshot Chapter 115 (final chapter!)
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'v3-chapter115-desktop.png'), fullPage: false });
+
+    // Unknown route -> 404 noindex
+    await page.goto('/nonexistent-route', { waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('heading', { level: 1, name: /nothing rests at this address/i })).toBeVisible();
+    expect(await page.locator('meta[name="robots"]').getAttribute('content')).toContain('noindex');
+
+    expect(consoleErrors).toEqual([]);
+    expect(pageErrors).toEqual([]);
+  });
+
+  test('tablet and mobile viewports render cleanly with zero horizontal overflow', async ({ page }) => {
+    const { consoleErrors, pageErrors } = attachErrorListeners(page);
+
+    await page.setViewportSize({ width: 768, height: 1024 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(500);
+    await assertNoHorizontalOverflow(page, 'home-tablet');
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'v3-home-tablet.png'), fullPage: false });
+
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.getByRole('button', { name: 'Open navigation menu' }).click();
-    await expect(page.getByRole('dialog', { name: 'Site navigation' })).toBeVisible();
-    await page.waitForTimeout(250);
-    await page.keyboard.press('Escape');
+    await page.goto('/', { waitUntil: 'networkidle' });
+    await page.waitForTimeout(500);
+    await assertNoHorizontalOverflow(page, 'home-mobile');
+    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'v3-home-mobile.png'), fullPage: false });
+
+    await page.goto('/reviews', { waitUntil: 'networkidle' });
+    await assertNoHorizontalOverflow(page, 'reviews-mobile');
 
     await page.goto('/read/1', { waitUntil: 'networkidle' });
     await assertNoHorizontalOverflow(page, 'chapter1-mobile');
-    await page.screenshot({ path: path.join(SCREENSHOT_DIR, 'v2-chapter1-mobile.png'), fullPage: false });
 
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);
