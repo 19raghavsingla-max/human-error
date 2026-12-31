@@ -72,7 +72,20 @@ if (!fs.existsSync(headersPath)) {
   }
 }
 
-// 4. Verify manuscript completeness in FULL_PUBLICATION (or zero leaks in restricted modes)
+// 4. sitemap.xml URL count sanity check when SITE_URL is populated
+const sitemapPath = path.join(distDir, 'sitemap.xml');
+const siteUrl = (process.env.SITE_URL || '').trim().replace(/\/+$/, '');
+if (mode === 'FULL_PUBLICATION' && fs.existsSync(sitemapPath) && siteUrl) {
+  const xml = fs.readFileSync(sitemapPath, 'utf-8');
+  const urlCount = (xml.match(/<loc>/g) || []).length;
+  if (urlCount !== 127) {
+    failures.push(`FULL_PUBLICATION: expected 127 URLs in dist/sitemap.xml, found ${urlCount}`);
+  } else {
+    console.log(`[FULL_PUBLICATION] Verified dist/sitemap.xml contains all ${urlCount} public URLs.`);
+  }
+}
+
+// 5. Verify manuscript completeness in FULL_PUBLICATION (or zero leaks in restricted modes)
 const manuscriptPath = path.join(rootDir, 'private-manuscript', 'manuscript.json');
 if (fs.existsSync(manuscriptPath)) {
   const manuscript = JSON.parse(fs.readFileSync(manuscriptPath, 'utf-8'));
@@ -113,12 +126,34 @@ if (fs.existsSync(manuscriptPath)) {
   }
 }
 
-// 5. Verify index.html robots meta matches mode
+// 6. Verify index.html robots meta, absolute og:image, and valid JSON-LD when SITE_URL is set
 const indexPath = path.join(distDir, 'index.html');
 if (fs.existsSync(indexPath)) {
   const html = fs.readFileSync(indexPath, 'utf-8');
   if (mode === 'FULL_PUBLICATION' && !/name=["']robots["'][^>]*content=["']index,\s*follow/i.test(html)) {
     failures.push('FULL_PUBLICATION: dist/index.html missing index, follow meta tag');
+  }
+  if (mode === 'FULL_PUBLICATION' && siteUrl) {
+    if (!html.includes(`property="og:image" content="${siteUrl}/og-cover.jpg"`)) {
+      failures.push('FULL_PUBLICATION: dist/index.html og:image must be an absolute HTTPS URL');
+    }
+    const ldMatch = html.match(/<script id="human-error-ldjson" type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    if (!ldMatch) {
+      failures.push('FULL_PUBLICATION: dist/index.html missing static JSON-LD script');
+    } else {
+      try {
+        const parsed = JSON.parse(ldMatch[1]);
+        const types = new Set((parsed['@graph'] || []).map((n) => n['@type']));
+        for (const required of ['WebSite', 'Person', 'Book', 'WebPage']) {
+          if (!types.has(required)) {
+            failures.push(`FULL_PUBLICATION: static JSON-LD missing @type ${required}`);
+          }
+        }
+        console.log(`[FULL_PUBLICATION] Verified static JSON-LD @graph (${[...types].join(', ')}).`);
+      } catch (err) {
+        failures.push(`FULL_PUBLICATION: static JSON-LD failed to parse (${err.message})`);
+      }
+    }
   }
 }
 
@@ -128,4 +163,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log(`PUBLICATION AUDIT PASSED (${mode}): 0 source maps, 0 PDFs, robots/headers verified.`);
+console.log(`PUBLICATION AUDIT PASSED (${mode}): 0 source maps, 0 PDFs, robots/headers/SEO verified.`);

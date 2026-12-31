@@ -23,6 +23,14 @@ export function PartPage() {
     setDocumentTitle(
       `Part ${formatRomanPart(part.number)}: ${part.title} — HUMAN ERROR`,
       part.intro,
+      {
+        pageType: 'CollectionPage',
+        breadcrumbs: [
+          { name: 'Home', path: '/' },
+          { name: 'Contents', path: '/read' },
+          { name: `Part ${formatRomanPart(part.number)}: ${part.title}`, path: `/part/${part.number}` },
+        ],
+      },
     );
   }, [part]);
 

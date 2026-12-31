@@ -1,4 +1,6 @@
+import { useEffect, useRef } from 'react';
 import { Star } from 'lucide-react';
+import { trackEvent } from '../lib/analytics';
 import { Reveal } from './Reveal';
 
 interface ReaderTestimonial {
@@ -32,8 +34,29 @@ const READER_TESTIMONIALS: readonly ReaderTestimonial[] = [
 const GOLD_STAR_COLOR = '#d4af5f';
 
 export function ReaderTestimonials() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const trackedRef = useRef(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || trackedRef.current || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting) && !trackedRef.current) {
+          trackedRef.current = true;
+          trackEvent('testimonials_view', { section: 'what_remains_with_the_reader' });
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       aria-labelledby="testimonials-heading"
       className="scroll-mt-20 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/45"
     >

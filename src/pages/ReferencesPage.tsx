@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { BOOK_CATALOG, getChapterMeta, setDocumentTitle } from '../lib/catalog';
+import { trackEvent } from '../lib/analytics';
 import { Reveal } from '../components/Reveal';
 
 export function ReferencesPage() {
@@ -9,6 +10,13 @@ export function ReferencesPage() {
     setDocumentTitle(
       'Notes and References — HUMAN ERROR',
       'Verified bibliographic sources cited in HUMAN ERROR by Raghav Singla, reproduced from page 329 of the v5.0 manuscript.',
+      {
+        pageType: 'CollectionPage',
+        breadcrumbs: [
+          { name: 'Home', path: '/' },
+          { name: 'Notes and References', path: '/references' },
+        ],
+      },
     );
   }, []);
 
@@ -59,6 +67,7 @@ export function ReferencesPage() {
                     href={ref.verifiedUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackEvent('external_link_click', { label: 'doi_reference', ref: ref.number })}
                     className="inline-flex min-h-[36px] items-center gap-1.5 font-ui text-xs tracking-[0.06em] text-[var(--accent-teal-text)] underline underline-offset-4 hover:text-[var(--text-heading)] break-all"
                   >
                     <span>{ref.verifiedUrl}</span>

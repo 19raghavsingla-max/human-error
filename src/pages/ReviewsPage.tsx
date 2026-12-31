@@ -4,6 +4,7 @@ import { motion } from 'motion/react';
 import { Star } from 'lucide-react';
 import rawApprovedReviews from '../data/approved-reviews.json';
 import { BOOK_CATALOG, getChapterMeta, setDocumentTitle } from '../lib/catalog';
+import { trackEvent } from '../lib/analytics';
 import { EASE_EDITORIAL } from '../lib/motion';
 import { Reveal } from '../components/Reveal';
 import type { ApprovedReview, ReviewCategory } from '../types/book';
@@ -56,7 +57,14 @@ export function ReviewsPage() {
     setDocumentTitle(
       'Reader Reviews — HUMAN ERROR',
       'Share what HUMAN ERROR by Raghav Singla made you question, reconsider, or see differently. Reviews are published only after author approval.',
-      { robotsIndexable: true },
+      {
+        robotsIndexable: true,
+        pageType: 'WebPage',
+        breadcrumbs: [
+          { name: 'Home', path: '/' },
+          { name: 'Reader Reviews', path: '/reviews' },
+        ],
+      },
     );
   }, []);
 
@@ -144,6 +152,7 @@ export function ReviewsPage() {
         return;
       }
 
+      trackEvent('review_submitted', { category, hasRating: rating > 0 });
       setStatus('success');
       setStatusMessage(
         body.message ??

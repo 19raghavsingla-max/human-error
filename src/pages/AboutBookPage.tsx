@@ -2,14 +2,34 @@ import { useEffect } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight } from 'lucide-react';
 import { BOOK_CATALOG, formatRomanPart, getPartAccentVar, setDocumentTitle } from '../lib/catalog';
+import { trackEvent } from '../lib/analytics';
 import { Reveal } from '../components/Reveal';
+
+const CORE_INQUIRIES = [
+  { label: 'Perception & Memory', part: 1 },
+  { label: 'Identity & Belief', part: 1 },
+  { label: 'Ambition & Freedom', part: 2 },
+  { label: 'Power & Perspective', part: 3 },
+  { label: 'Relationships & Responsibility', part: 4 },
+  { label: 'Collective Belief', part: 5 },
+  { label: 'Time & Meaning', part: 6 },
+] as const;
 
 export function AboutBookPage() {
   useEffect(() => {
     setDocumentTitle(
       'About the Book — HUMAN ERROR',
       'What HUMAN ERROR examines, its six-part progression, and the complete Note Before Reading by Raghav Singla.',
+      {
+        ogType: 'book',
+        pageType: 'AboutPage',
+        breadcrumbs: [
+          { name: 'Home', path: '/' },
+          { name: 'About the Book', path: '/about' },
+        ],
+      },
     );
+    trackEvent('book_info_view', { location: 'about_page' });
   }, []);
 
   return (
@@ -49,6 +69,22 @@ export function AboutBookPage() {
           <dd className="mt-1 font-display text-2xl text-[var(--text-heading)]">Philosophical</dd>
         </div>
       </dl>
+
+      {/* Core Inquiries (verbatim themes from A Note Before Reading) */}
+      <nav aria-label="Core philosophical themes" className="border-b border-[var(--border-subtle)] py-7">
+        <ul className="flex flex-wrap items-center gap-2.5">
+          {CORE_INQUIRIES.map((theme) => (
+            <li key={theme.label}>
+              <Link
+                to={`/part/${theme.part}`}
+                className="inline-flex min-h-[36px] items-center rounded-[var(--radius-sm)] border border-[var(--border-subtle)] px-3.5 font-ui text-[11px] tracking-[0.12em] uppercase text-[var(--text-secondary)] hover:border-[var(--accent-brass)] hover:text-[var(--text-heading)] transition-colors"
+              >
+                {theme.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       {/* Complete A Note Before Reading */}
       <section aria-labelledby="preface-heading" className="py-16 md:py-22 border-b border-[var(--border-subtle)]">

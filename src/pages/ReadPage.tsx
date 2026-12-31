@@ -23,6 +23,13 @@ export function ReadPage() {
     setDocumentTitle(
       'Read & Contents — HUMAN ERROR',
       `Browse all six parts and ${BOOK_CATALOG.totalChapters} chapters of HUMAN ERROR by Raghav Singla.`,
+      {
+        pageType: 'CollectionPage',
+        breadcrumbs: [
+          { name: 'Home', path: '/' },
+          { name: 'Contents', path: '/read' },
+        ],
+      },
     );
   }, []);
 

@@ -5,14 +5,17 @@ import {
   ArrowLeft,
   ArrowRight,
   Bookmark,
+  Check,
   ExternalLink,
   List,
   Moon,
+  Share2,
   Sun,
   Type,
   X,
 } from 'lucide-react';
 import { EASE_EDITORIAL, TRANSITION_DRAWER } from '../lib/motion';
+import { trackEvent } from '../lib/analytics';
 import {
   BOOK_CATALOG,
   formatRomanPart,
@@ -66,6 +69,7 @@ export function ChapterPage() {
 
   const [tocOpen, setTocOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
   const [scrollRatio, setScrollRatio] = useState(0);
 
   const tocTriggerRef = useRef<HTMLButtonElement>(null);
@@ -79,7 +83,6 @@ export function ChapterPage() {
 
   useEffect(() => {
     if (!chapter) return;
-    if (!chapter) return;
     const excerptLead = body?.paragraphs[0]
       ? body.paragraphs[0].replace(/\[\^\d+\]|\*/g, '').slice(0, 150)
       : '';
@@ -91,9 +94,53 @@ export function ChapterPage() {
     setDocumentTitle(
       `Chapter ${chapter.number}: ${chapter.title} — HUMAN ERROR`,
       desc,
-      { robotsIndexable: Boolean(body) },
+      {
+        robotsIndexable: Boolean(body),
+        ogType: 'article',
+        pageType: 'WebPage',
+        chapter,
+        part,
+        breadcrumbs: part
+          ? [
+              { name: 'Home', path: '/' },
+              { name: `Part ${formatRomanPart(part.number)}: ${part.title}`, path: `/part/${part.number}` },
+              { name: `Ch. ${chapter.number}: ${chapter.title}`, path: `/read/${chapter.number}` },
+            ]
+          : undefined,
+      },
     );
+    if (body) {
+      trackEvent('chapter_read_start', { chapter: chapter.number, part: chapter.partNumber });
+    }
   }, [chapter, part, body]);
+
+  async function handleShareChapter() {
+    if (!chapter || typeof window === 'undefined') return;
+    const shareUrl = window.location.href;
+    const shareTitle = `Chapter ${chapter.number}: ${chapter.title} — HUMAN ERROR`;
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({
+          title: shareTitle,
+          text: `${shareTitle} by ${BOOK_CATALOG.author}`,
+          url: shareUrl,
+        });
+        trackEvent('chapter_share', { chapter: chapter.number, method: 'web_share' });
+        return;
+      } catch {
+        // User cancelled or share sheet failed; fall through silently.
+        return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setShareCopied(true);
+      trackEvent('chapter_share', { chapter: chapter.number, method: 'clipboard' });
+      window.setTimeout(() => setShareCopied(false), 2400);
+    } catch {
+      // Clipboard unavailable in restricted browser context.
+    }
+  }
 
   // Reset UI drawers and scroll position ratio when switching chapters
   useEffect(() => {
@@ -274,6 +321,19 @@ export function ChapterPage() {
           </div>
 
           <div className="relative flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleShareChapter}
+              aria-label={shareCopied ? 'Chapter link copied' : 'Share this chapter'}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-heading)] transition-colors"
+            >
+              {shareCopied ? (
+                <Check className="h-4 w-4 text-[var(--accent-teal-text)]" aria-hidden="true" />
+              ) : (
+                <Share2 className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+
             <button
               type="button"
               onClick={() => toggleBookmark(chapter.number)}

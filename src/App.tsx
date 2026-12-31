@@ -1,6 +1,8 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
 import { AnimatePresence, MotionConfig } from 'motion/react';
 import { ReaderProvider } from './context/ReaderContext';
+import { initAnalytics, trackPageView } from './lib/analytics';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Layout } from './components/Layout';
 import { PageTransition } from './components/PageTransition';
@@ -36,11 +38,26 @@ function AnimatedRoutes() {
   );
 }
 
+function AnalyticsTracker() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    initAnalytics();
+  }, []);
+
+  useEffect(() => {
+    trackPageView(pathname);
+  }, [pathname]);
+
+  return null;
+}
+
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <ReaderProvider>
         <BrowserRouter>
+          <AnalyticsTracker />
           <ErrorBoundary>
             <Layout>
               <AnimatedRoutes />

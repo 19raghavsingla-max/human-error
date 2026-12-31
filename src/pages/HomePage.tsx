@@ -12,6 +12,7 @@ import {
   getPartAccentVar,
   setDocumentTitle,
 } from '../lib/catalog';
+import { trackEvent } from '../lib/analytics';
 import { HeroVisual } from '../components/HeroVisual';
 import { Reveal } from '../components/Reveal';
 import { ReaderTestimonials } from '../components/ReaderTestimonials';
@@ -39,7 +40,7 @@ export function HomePage() {
     setDocumentTitle(
       'HUMAN ERROR — Philosophical Nonfiction by Raghav Singla',
       'Read all six parts and 115 chapters of HUMAN ERROR by Raghav Singla free online. A philosophical exploration of the realities we construct and the truths we avoid.',
-      { robotsIndexable: true },
+      { robotsIndexable: true, ogType: 'book', pageType: 'WebPage' },
     );
   }, []);
 
@@ -109,6 +110,7 @@ export function HomePage() {
           >
             <Link
               to="/read/1"
+              onClick={() => trackEvent('book_preview_click', { location: 'hero', chapter: 1 })}
               className="inline-flex min-h-[50px] items-center gap-3 rounded-[var(--radius-sm)] bg-[var(--he-ivory-200)] px-7 font-ui text-xs font-medium tracking-[0.14em] uppercase text-[var(--he-obsidian-950)] hover:bg-[var(--he-ivory-100)] transition-colors press-subtle shadow-[0_12px_36px_rgba(0,0,0,0.5)]"
             >
               <BookOpen className="h-4 w-4" aria-hidden="true" />
@@ -117,6 +119,7 @@ export function HomePage() {
 
             <Link
               to="/about"
+              onClick={() => trackEvent('book_info_view', { location: 'hero' })}
               className="inline-flex min-h-[50px] items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-canvas)]/55 px-6 font-ui text-xs tracking-[0.14em] uppercase text-[var(--text-primary)] hover:border-[var(--accent-brass)] hover:text-[var(--text-heading)] transition-colors"
             >
               <span>Explore the Ideas</span>
@@ -308,6 +311,12 @@ export function HomePage() {
 
                     <Link
                       to={`/read/${meta.number}`}
+                      onClick={() =>
+                        trackEvent('book_preview_click', {
+                          location: 'selected_passages',
+                          chapter: meta.number,
+                        })
+                      }
                       className="inline-flex min-h-[40px] items-center gap-2 font-ui text-xs tracking-[0.14em] uppercase text-[var(--text-secondary)] hover:text-[var(--text-heading)] transition-colors"
                     >
                       <span>Continue Chapter {meta.number}</span>
@@ -372,7 +381,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 6. Final Minimal Reading Invitation & Optional Notices */}
+      {/* 7. Final Minimal Reading Invitation & Optional Notices */}
       <section aria-labelledby="invitation-heading" className="bg-[var(--bg-surface)]/30">
         <div className="mx-auto max-w-[var(--container-max)] px-5 py-20 sm:px-8 md:py-28">
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-start">
@@ -389,10 +398,18 @@ export function HomePage() {
               <div className="flex flex-wrap gap-5 pt-2">
                 <Link
                   to="/read/1"
+                  onClick={() => trackEvent('book_preview_click', { location: 'footer_cta', chapter: 1 })}
                   className="inline-flex min-h-[50px] items-center gap-3 rounded-[var(--radius-sm)] bg-[var(--he-ivory-200)] px-7 font-ui text-xs font-medium tracking-[0.14em] uppercase text-[var(--he-obsidian-950)] hover:bg-[var(--he-ivory-100)] transition-colors press-subtle"
                 >
                   <BookOpen className="h-4 w-4" aria-hidden="true" />
                   <span>Begin Chapter 1</span>
+                </Link>
+                <Link
+                  to="/read"
+                  className="inline-flex min-h-[50px] items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] px-6 font-ui text-xs tracking-[0.14em] uppercase text-[var(--text-secondary)] hover:border-[var(--accent-brass)] hover:text-[var(--text-heading)] transition-colors"
+                >
+                  <span>Browse Contents</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
             </Reveal>

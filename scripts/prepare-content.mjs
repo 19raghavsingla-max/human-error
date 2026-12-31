@@ -25,7 +25,17 @@ function loadEnvValue(key) {
   return match ? match[1].trim().replace(/^["']|["']$/g, '') : '';
 }
 
-// Default is now FULL_PUBLICATION per explicit author directive: all 115 chapters free & public.
+function sanitizeHttpsUrl(raw) {
+  if (!raw) return '';
+  try {
+    const parsed = new URL(raw.trim());
+    return parsed.protocol === 'https:' ? parsed.toString() : '';
+  } catch {
+    return '';
+  }
+}
+
+// Default is FULL_PUBLICATION per explicit author directive: all 115 chapters free & public.
 const rawMode = (parseCliMode() || loadEnvValue('PUBLICATION_MODE') || 'FULL_PUBLICATION').toUpperCase();
 
 if (!VALID_MODES.has(rawMode)) {
@@ -39,6 +49,20 @@ const isPrivatePreview = mode === 'PRIVATE_PREVIEW';
 const isPublicExcerpts = mode === 'PUBLIC_EXCERPTS';
 const isFullPublication = mode === 'FULL_PUBLICATION';
 const allowPublicIndexing = isPublicExcerpts || isFullPublication;
+
+const cfAnalyticsToken = loadEnvValue('VITE_CF_WEB_ANALYTICS_TOKEN');
+const ga4MeasurementId = loadEnvValue('VITE_GA4_MEASUREMENT_ID');
+const newsletterEndpoint = sanitizeHttpsUrl(loadEnvValue('VITE_NEWSLETTER_ENDPOINT'));
+const authorSameAs = [
+  sanitizeHttpsUrl(loadEnvValue('VITE_GOODREADS_URL')),
+  sanitizeHttpsUrl(loadEnvValue('VITE_LINKEDIN_URL')),
+  sanitizeHttpsUrl(loadEnvValue('VITE_INSTAGRAM_URL')),
+].filter(Boolean);
+const bookSameAs = [
+  sanitizeHttpsUrl(loadEnvValue('VITE_AMAZON_URL')),
+  sanitizeHttpsUrl(loadEnvValue('VITE_GOOGLE_BOOKS_URL')),
+  sanitizeHttpsUrl(loadEnvValue('VITE_GOODREADS_URL')),
+].filter(Boolean);
 
 const generatedDir = path.join(rootDir, 'src', 'generated');
 const publicDir = path.join(rootDir, 'public');
@@ -103,26 +127,34 @@ export function getChapterBody(chapterNumber: number): ChapterBody | null {
 `;
 fs.writeFileSync(path.join(generatedDir, 'chapter-content.ts'), contentSource, 'utf-8');
 
+// Read real catalog metadata for static JSON-LD & genuine lastmod date
+const catalogPath = path.join(rootDir, 'src', 'data', 'catalog.json');
+const catalog = fs.existsSync(catalogPath)
+  ? JSON.parse(fs.readFileSync(catalogPath, 'utf-8'))
+  : null;
+const catalogLastMod = fs.existsSync(catalogPath)
+  ? fs.statSync(catalogPath).mtime.toISOString().slice(0, 10)
+  : '';
+
 // Write public/robots.txt
 let robotsTxt = '';
-if (isFullPublication) {
-  robotsTxt = `User-agent: *\nAllow: /\nDisallow: /api/\n${siteUrl ? `Sitemap: ${siteUrl}/sitemap.xml\n` : '# Set SITE_URL at deployment build time to emit Sitemap URL\n'}`;
-} else if (isPublicExcerpts) {
+if (isFullPublication || isPublicExcerpts) {
   robotsTxt = `User-agent: *\nAllow: /\nDisallow: /api/\n${siteUrl ? `Sitemap: ${siteUrl}/sitemap.xml\n` : '# Set SITE_URL at deployment build time to emit Sitemap URL\n'}`;
 } else {
   robotsTxt = `# HUMAN ERROR — PRIVATE_PREVIEW\nUser-agent: *\nDisallow: /\n`;
 }
 fs.writeFileSync(path.join(publicDir, 'robots.txt'), robotsTxt, 'utf-8');
 
-// Write public/sitemap.xml listing ALL 129 public URLs in FULL_PUBLICATION when SITE_URL is set
+// Write public/sitemap.xml listing all 127 public URLs in FULL_PUBLICATION when SITE_URL is set
 let sitemapXml = '';
 if (allowPublicIndexing && siteUrl) {
   const staticPaths = ['/', '/about', '/read', '/author', '/references', '/reviews'];
   const partPaths = [1, 2, 3, 4, 5, 6].map((n) => `/part/${n}`);
   const chapterPaths = availableNumbers.map((n) => `/read/${n}`);
   const allPaths = [...staticPaths, ...partPaths, ...chapterPaths];
+  const lastmodTag = catalogLastMod ? `<lastmod>${catalogLastMod}</lastmod>` : '';
   const urls = allPaths
-    .map((p) => `  <url><loc>${siteUrl}${p}</loc></url>`)
+    .map((p) => `  <url><loc>${siteUrl}${p}</loc>${lastmodTag}</url>`)
     .join('\n');
   sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<!-- Mode: ${mode} | Public URLs: ${allPaths.length} -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 } else if (allowPublicIndexing) {
@@ -132,9 +164,36 @@ if (allowPublicIndexing && siteUrl) {
 }
 fs.writeFileSync(path.join(publicDir, 'sitemap.xml'), sitemapXml, 'utf-8');
 
-// Write public/_headers with strict security headers & indexing rules
+// Build strict CSP — allow third-party origins ONLY when explicitly configured via env vars.
+const scriptSrc = ["'self'"];
+const connectSrc = ["'self'"];
+if (cfAnalyticsToken && /^[a-f0-9]{16,64}$/i.test(cfAnalyticsToken)) {
+  scriptSrc.push('https://static.cloudflareinsights.com');
+  connectSrc.push('https://cloudflareinsights.com');
+}
+if (ga4MeasurementId && /^G-[A-Z0-9]{6,16}$/i.test(ga4MeasurementId)) {
+  scriptSrc.push('https://www.googletagmanager.com');
+  connectSrc.push('https://www.google-analytics.com', 'https://region1.google-analytics.com');
+}
+if (newsletterEndpoint) {
+  connectSrc.push(new URL(newsletterEndpoint).origin);
+}
+
+const csp = [
+  "default-src 'self'",
+  `script-src ${scriptSrc.join(' ')}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  `connect-src ${connectSrc.join(' ')}`,
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+].join('; ');
+
 const robotsHeader = allowPublicIndexing
-  ? '  X-Robots-Tag: index, follow'
+  ? '  X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1'
   : '  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet';
 
 const headersFile = `/*
@@ -143,7 +202,7 @@ const headersFile = `/*
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), interest-cohort=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'
+  Content-Security-Policy: ${csp}
 ${robotsHeader}
 
 /api/*
@@ -157,26 +216,122 @@ fs.writeFileSync(path.join(publicDir, '_headers'), headersFile, 'utf-8');
 
 // SPA routing fallback is handled natively by Cloudflare Workers Static Assets
 // via assets.not_found_handling = "single-page-application" in wrangler.jsonc.
-// Remove any legacy _redirects file that causes Cloudflare Workers error 100324.
 const legacyRedirects = path.join(publicDir, '_redirects');
 if (fs.existsSync(legacyRedirects)) {
   fs.unlinkSync(legacyRedirects);
 }
 
-// Sync static robots meta inside index.html
+// Sync static robots, absolute OG/Twitter image URLs, canonical, hreflang, and JSON-LD in index.html
 const indexPath = path.join(rootDir, 'index.html');
 if (fs.existsSync(indexPath)) {
   const desiredRobots = allowPublicIndexing
-    ? 'index, follow'
+    ? 'index, follow, max-image-preview:large, max-snippet:-1'
     : 'noindex, nofollow, noarchive, nosnippet';
-  const html = fs.readFileSync(indexPath, 'utf-8');
-  const nextHtml = html.replace(
+  const imageHref = siteUrl ? `${siteUrl}/og-cover.jpg` : '/og-cover.jpg';
+  let html = fs.readFileSync(indexPath, 'utf-8');
+
+  html = html.replace(
     /<meta\s+name="robots"\s+content="[^"]*"\s*\/>/,
     `<meta name="robots" content="${desiredRobots}" />`,
   );
-  if (nextHtml !== html) {
-    fs.writeFileSync(indexPath, nextHtml, 'utf-8');
+  html = html.replace(
+    /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/,
+    `<meta property="og:image" content="${imageHref}" />`,
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/>/,
+    `<meta name="twitter:image" content="${imageHref}" />`,
+  );
+
+  let injectedSeo = '';
+  if (allowPublicIndexing && siteUrl && catalog) {
+    const authorId = `${siteUrl}/author#author`;
+    const websiteId = `${siteUrl}/#website`;
+    const bookId = `${siteUrl}/#book`;
+
+    const personNode = {
+      '@type': 'Person',
+      '@id': authorId,
+      name: catalog.author,
+      description: catalog.aboutAuthor,
+      url: `${siteUrl}/author`,
+      ...(authorSameAs.length > 0 ? { sameAs: authorSameAs } : {}),
+    };
+
+    const websiteNode = {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      name: catalog.title,
+      alternateName: `${catalog.title} — ${catalog.author}`,
+      url: `${siteUrl}/`,
+      inLanguage: 'en',
+      description: catalog.backCoverDescription[0],
+      creator: { '@id': authorId },
+    };
+
+    const bookNode = {
+      '@type': 'Book',
+      '@id': bookId,
+      name: catalog.title,
+      alternateName: 'Human Error',
+      author: { '@id': authorId },
+      bookEdition: catalog.edition,
+      numberOfPages: catalog.totalPages,
+      inLanguage: 'en',
+      genre: catalog.subtitle,
+      abstract: catalog.epigraph,
+      description: catalog.backCoverDescription[0],
+      isAccessibleForFree: true,
+      copyrightNotice: catalog.copyright,
+      copyrightHolder: { '@id': authorId },
+      image: imageHref,
+      url: `${siteUrl}/`,
+      hasPart: catalog.parts.map((part) => ({
+        '@type': 'CreativeWork',
+        position: part.number,
+        name: part.title,
+        description: part.intro,
+        url: `${siteUrl}/part/${part.number}`,
+        inLanguage: 'en',
+      })),
+      ...(bookSameAs.length > 0 ? { sameAs: bookSameAs } : {}),
+    };
+
+    const webpageNode = {
+      '@type': 'WebPage',
+      '@id': `${siteUrl}/#webpage`,
+      name: 'HUMAN ERROR — Philosophical Nonfiction by Raghav Singla',
+      description:
+        'Read all six parts and 115 chapters of HUMAN ERROR by Raghav Singla free online. A philosophical exploration of the realities we construct and the truths we avoid.',
+      url: `${siteUrl}/`,
+      inLanguage: 'en',
+      isPartOf: { '@id': websiteId },
+      about: { '@id': bookId },
+    };
+
+    const ldJson = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [websiteNode, personNode, bookNode, webpageNode],
+    });
+
+    injectedSeo = [
+      `    <link rel="canonical" href="${siteUrl}/" />`,
+      `    <link rel="alternate" hreflang="en" href="${siteUrl}/" />`,
+      `    <link rel="alternate" hreflang="x-default" href="${siteUrl}/" />`,
+      `    <meta property="og:url" content="${siteUrl}/" />`,
+      `    <script id="human-error-ldjson" type="application/ld+json">${ldJson}</script>`,
+    ].join('\n');
   }
+
+  const seoBlock = injectedSeo
+    ? `<!-- SEO_HEAD_START -->\n${injectedSeo}\n    <!-- SEO_HEAD_END -->`
+    : '<!-- SEO_HEAD_START -->\n    <!-- SEO_HEAD_END -->';
+
+  if (html.includes('<!-- SEO_HEAD_START -->')) {
+    html = html.replace(/<!-- SEO_HEAD_START -->[\s\S]*?<!-- SEO_HEAD_END -->/, seoBlock);
+  }
+
+  fs.writeFileSync(indexPath, html, 'utf-8');
 }
 
 console.log(
