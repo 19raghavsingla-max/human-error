@@ -190,4 +190,43 @@ test.describe('HUMAN ERROR FULL_PUBLICATION final transformation QA', () => {
     expect(consoleErrors).toEqual([]);
     expect(pageErrors).toEqual([]);
   });
+
+  test('reader testimonials section renders accurately across desktop, tablet, and mobile', async ({ page }) => {
+    const { consoleErrors, pageErrors } = attachErrorListeners(page);
+    const viewports = [
+      { label: 'desktop', width: 1440, height: 900 },
+      { label: 'tablet', width: 768, height: 1024 },
+      { label: 'mobile', width: 390, height: 844 },
+    ];
+
+    for (const vp of viewports) {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await page.goto('/', { waitUntil: 'networkidle' });
+
+      const section = page.getByRole('region', { name: 'WHAT REMAINS WITH THE READER' });
+      await section.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(700);
+
+      await expect(section.getByRole('heading', { level: 2, name: 'WHAT REMAINS WITH THE READER' })).toBeVisible();
+      await expect(section.getByText('Real words. Real perspectives. A book that leaves an impression.')).toBeVisible();
+      await expect(section.locator('article')).toHaveCount(3);
+
+      for (const item of [
+        { id: 'shurjal-panat', name: 'SHURJAL PANAT', quote: 'CRAZY BOOK BY RAGHAV SINGLA.. LOVED IT!' },
+        { id: 'priyanshu', name: 'PRIYANSHU', quote: 'NICE IDEOLOGY' },
+        { id: 'arnav-arora', name: 'ARNAV ARORA', quote: 'CONGRATS!! AMAZING BOOK' },
+      ]) {
+        await expect(section.getByText(item.name, { exact: true })).toBeVisible();
+        await expect(section.getByText(`\u201C${item.quote}\u201D`, { exact: true })).toBeVisible();
+        const stars = section.getByTestId(`testimonial-stars-${item.id}`).locator('svg');
+        await expect(stars).toHaveCount(5);
+      }
+
+      await assertNoHorizontalOverflow(page, `testimonials-${vp.label}`);
+      await section.screenshot({ path: path.join(SCREENSHOT_DIR, `testimonials-${vp.label}.png`) });
+    }
+
+    expect(consoleErrors).toEqual([]);
+    expect(pageErrors).toEqual([]);
+  });
 });

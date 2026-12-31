@@ -42,6 +42,38 @@ describe('Core publication routes and layout', () => {
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();
   });
 
+  it('renders exactly three verified reader testimonials with five gold stars each', () => {
+    renderRoute('/');
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'WHAT REMAINS WITH THE READER' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Real words. Real perspectives. A book that leaves an impression.'),
+    ).toBeInTheDocument();
+
+    const section = screen.getByRole('region', { name: 'WHAT REMAINS WITH THE READER' });
+    const cards = section.querySelectorAll('article');
+    expect(cards).toHaveLength(3);
+
+    const expected = [
+      { id: 'shurjal-panat', name: 'SHURJAL PANAT', quote: 'CRAZY BOOK BY RAGHAV SINGLA.. LOVED IT!' },
+      { id: 'priyanshu', name: 'PRIYANSHU', quote: 'NICE IDEOLOGY' },
+      { id: 'arnav-arora', name: 'ARNAV ARORA', quote: 'CONGRATS!! AMAZING BOOK' },
+    ];
+
+    for (const item of expected) {
+      expect(screen.getByText(item.name)).toBeInTheDocument();
+      expect(screen.getByText(`\u201C${item.quote}\u201D`)).toBeInTheDocument();
+      const starsGroup = screen.getByTestId(`testimonial-stars-${item.id}`);
+      expect(starsGroup).toHaveAttribute('aria-label', '5 out of 5 stars');
+      const stars = starsGroup.querySelectorAll('svg');
+      expect(stars).toHaveLength(5);
+      for (const star of stars) {
+        expect(star).toHaveAttribute('fill', '#d4af5f');
+      }
+    }
+  });
+
   it('renders AboutBookPage with complete Note Before Reading and 6-part progression', () => {
     renderRoute('/about');
     expect(screen.getByRole('heading', { level: 1, name: /examination of the observer/i })).toBeInTheDocument();

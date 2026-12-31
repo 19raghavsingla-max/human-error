@@ -14,6 +14,7 @@ import {
 } from '../lib/catalog';
 import { HeroVisual } from '../components/HeroVisual';
 import { Reveal } from '../components/Reveal';
+import { ReaderTestimonials } from '../components/ReaderTestimonials';
 import { NewsletterForm } from '../components/NewsletterForm';
 import { heroLineVariants, staggerContainer } from '../lib/motion';
 
@@ -320,7 +321,10 @@ export function HomePage() {
         </section>
       )}
 
-      {/* 5. About the Author & Reader Reviews */}
+      {/* 5. Reader Testimonials */}
+      <ReaderTestimonials />
+
+      {/* 6. About the Author & Reader Reviews */}
       <section aria-labelledby="author-section-heading" className="border-b border-[var(--border-subtle)]">
         <div className="mx-auto grid max-w-[var(--container-max)] grid-cols-1 gap-14 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-12">
           <Reveal className="lg:col-span-7 space-y-5">
